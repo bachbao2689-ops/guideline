@@ -1,0 +1,549 @@
+/* Theme controls fit the existing top-right menu without changing the story's layout. */
+.theme-controls {
+  position: fixed;
+  z-index: 20;
+  top: var(--edge);
+  right: var(--edge);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  align-items: start;
+  gap: .4rem;
+}
+
+.tools .theme-controls .menu-link {
+  position: static;
+  display: none;
+}
+
+.past-intro .tools .theme-controls .menu-link,
+html:not(.has-journey) .tools .theme-controls .menu-link {
+  display: inline-flex;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: center;
+  gap: .46rem;
+  min-width: 44px;
+  min-height: calc(2.17em + 2px);
+  padding: 0 .92rem 0 .74rem;
+  border: 1px solid rgba(255, 255, 255, .20);
+  border-radius: 999px;
+  background: rgba(10, 18, 32, .68);
+  color: #f2f6fc;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .14);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1), border-color .32s ease, background-color .38s ease, color .32s ease, box-shadow .38s ease;
+}
+
+@media (max-width: 819px), (max-height: 619px), (hover: none) {
+  .theme-toggle { min-height: 44px; }
+}
+
+.theme-icon-wrap {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+}
+
+.theme-icon-wrap svg {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+  display: block;
+  transition: transform .48s cubic-bezier(.22, 1, .36, 1), opacity .36s ease;
+}
+
+.dark .theme-icon-wrap .ico-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+.dark .theme-icon-wrap .ico-moon { opacity: 0; transform: rotate(-60deg) scale(.6); }
+html:not(.dark) .theme-icon-wrap .ico-sun { opacity: 0; transform: rotate(60deg) scale(.6); }
+html:not(.dark) .theme-icon-wrap .ico-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+html:not(.dark) .theme-toggle {
+  background: #1A3668;
+  border-color: #1A3668;
+  color: #ffffff;
+  box-shadow: 0 8px 22px -10px rgba(26, 54, 104, .42), inset 0 1px 0 rgba(255, 255, 255, .24);
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: rgba(92, 164, 255, .65);
+  transform: translate3d(0, -1px, 0);
+}
+
+/* Smooth Theme Switch: Radial View Transition + Scoped Fallback (0ms scroll cost) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) { z-index: 9999; }
+::view-transition-old(root) { z-index: 1; }
+
+html.theme-switching,
+html.theme-switching :is(body, .ambient-aura, .cover, .terms, .mana-stage, .mana-dock, .channel, .ec-btn, .ec-chip, .creative-tail, .cr-action, .kf-footer-glass, .kf-footer-bar, .theme-toggle) {
+  transition: background-color .5s cubic-bezier(.22, 1, .36, 1), color .45s ease, border-color .45s ease, box-shadow .45s ease, opacity .45s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon-wrap svg,
+  .theme-toggle { transition: none; }
+}
+
+/* The gradients sit behind the story. Image and brand samples retain their own surfaces. */
+.ambient-aura {
+  display: none;
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #04060a;
+  --blue-light: .92;
+  --green-light: .08;
+  --light-drift: -3%;
+}
+
+.dark .ambient-aura {
+  display: block;
+}
+
+.ambient-aura > div {
+  position: absolute;
+  inset: -12%;
+  will-change: opacity, transform;
+}
+
+.aura-blue-top {
+  opacity: .92;
+  background: radial-gradient(ellipse 86% 90% at 94% 18%,
+    rgb(28 86 198 / .92), rgb(26 58 128 / .62) 32%, rgb(16 36 82 / .30) 56%, transparent 82%);
+}
+
+.aura-green-top {
+  opacity: .08;
+  background: radial-gradient(ellipse 86% 90% at 94% 22%,
+    rgb(76 183 72 / .58), rgb(46 146 58 / .44) 34%, rgb(20 74 34 / .22) 58%, transparent 82%);
+}
+
+.aura-blue-bottom {
+  opacity: .386;
+  background: radial-gradient(ellipse 68% 72% at 6% 92%,
+    rgb(26 62 138 / .56), rgb(14 32 72 / .24) 44%, transparent 78%);
+}
+
+.aura-green-bottom {
+  opacity: .029;
+  background: radial-gradient(ellipse 68% 72% at 6% 92%,
+    rgb(76 183 72 / .46), rgb(32 108 44 / .20) 44%, transparent 78%);
+}
+
+html.dark {
+  color-scheme: dark;
+  --page-dark: #04060a;
+  --page-light-ink: #e6edf7;
+  --page-dark-surface: #111b2c;
+  --page-dark-muted: #aabbd3;
+  background: var(--page-dark);
+}
+
+.dark body {
+  background: var(--page-dark);
+  color: var(--page-light-ink);
+}
+
+.dark :is(main, footer) {
+  position: relative;
+}
+
+.dark .prelude-surface {
+  background: radial-gradient(ellipse 96% 106% at 99% 11%,
+    #143978, #132d59 30%, #081325 53%, var(--page-dark) 84%);
+}
+
+.dark .skip {
+  background: var(--page-dark-surface);
+  color: var(--page-light-ink);
+}
+
+.dark :is(.cover, .ribbon, .second, .terms, .stack, #resources, footer) {
+  background: transparent;
+}
+
+.dark :is(.portraits, .quote) {
+  background: rgb(4 6 10 / .38);
+}
+
+.dark .closing {
+  background: rgb(70 29 34 / .48);
+}
+
+.dark .product > a {
+  background: transparent;
+}
+
+.dark a.pill:hover,
+.dark a:hover .pill {
+  background: var(--page-light-ink);
+  border-color: var(--page-light-ink);
+  color: var(--page-dark);
+}
+
+.dark .theme-toggle {
+  background: rgb(7 11 19 / .9);
+  border-color: rgb(232 241 255 / .42);
+  color: var(--page-light-ink);
+}
+
+.dark .theme-toggle:hover {
+  border-color: var(--blue-bright, #5CA4FF);
+}
+
+/* Apply dark surfaces to the reader chrome and text, with white and navy brand samples intact. */
+.dark #reader {
+  --paper: #0c1421;
+  --soft: #162234;
+  --ink: #e6edf7;
+  --muted: #aabbd3;
+  --rule: rgb(255 255 255 / .18);
+}
+
+.dark #reader :is(.theme-white, .theme-beige) {
+  background: var(--paper);
+}
+
+.dark #reader :is(.metrics-4, .prod-item, .type-playground, .type-input-row input,
+  .cert-grid-box, .dd-do, .kw-tile, .spec-tbl, .pill-btn),
+.dark #reader :is(#p11 p, #p13 div)[style*="background:var(--white)"] {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.dark #reader :is(.sec-h2, .m-val, .prod-item strong, .cert-pill, .kw-tile strong,
+  #p07 p[style*="color:var(--navy)"], .dd-do h3, #tt-pct, #p13 div > strong) {
+  color: var(--white) !important;
+}
+
+.dark #reader :is(.sec-h2 em, .m-lbl, .directory a:hover, .reader-head :is(a, button):hover) {
+  color: #8bd881;
+}
+
+.dark #reader .slab-white [style*="var(--muted)"] {
+  color: #526078 !important;
+}
+
+.dark #reader .pill-btn:is(:hover, .is-active) {
+  background: #2D72D9;
+  border-color: #5CA4FF;
+  color: #ffffff;
+}
+
+.dark #reader code {
+  background: rgb(255 255 255 / .09);
+}
+
+.dark .brand-mark .brand-logo-light {
+  display: none;
+}
+
+.dark .brand-mark .brand-logo-dark {
+  display: block;
+}
+
+.dark .tools .home-link {
+  background: rgb(7 11 19 / .9);
+}
+
+
+/* ── Cohesive Light Mode Gallery Theme (html:not(.dark)) ── */
+html:not(.dark) {
+  color-scheme: light;
+  --ink: #0F1B2E;
+  --page-light-bg: #F7F8FA;
+  --page-light-paper: #F4F1EA;
+  --green-ink: #1A3668;
+  background: var(--page-light-bg);
+}
+html:not(.dark) body {
+  background: var(--page-light-bg);
+  color: var(--ink);
+}
+html:not(.dark) :is(main, footer) { position: relative; }
+
+/* Soft luminous ambient aura for Light Mode (subtle blue & botanical sage) */
+html:not(.dark) .ambient-aura {
+  display: block;
+  background: var(--page-light-bg);
+}
+html:not(.dark) .aura-blue-top {
+  background: radial-gradient(ellipse 80% 82% at 92% 14%,
+    rgb(26 54 104 / .11), rgb(44 102 184 / .06) 36%, transparent 74%);
+}
+html:not(.dark) .aura-green-top {
+  background: radial-gradient(ellipse 80% 82% at 90% 20%,
+    rgb(76 183 72 / .11), rgb(76 183 72 / .05) 36%, transparent 74%);
+}
+html:not(.dark) .aura-blue-bottom {
+  background: radial-gradient(ellipse 64% 68% at 8% 90%,
+    rgb(26 54 104 / .08), transparent 70%);
+}
+html:not(.dark) .aura-green-bottom {
+  background: radial-gradient(ellipse 64% 68% at 8% 90%,
+    rgb(76 183 72 / .08), transparent 70%);
+}
+
+/* Seamless transparent horizontal scenes on Light canvas (no jarring blue/white jumps) */
+html:not(.dark) :is(.cover, .origin-story, .terms, .channel) {
+  background: transparent;
+  color: var(--ink);
+}
+
+/* Refined top controls in Light Mode */
+html:not(.dark) .tools .home-link {
+  background: rgb(255 255 255 / .88);
+  border: 1px solid rgb(26 54 104 / .12);
+}
+html:not(.dark) .tools .menu-link {
+  background: rgb(255 255 255 / .88);
+  border-color: rgb(26 54 104 / .2);
+  color: var(--ink);
+}
+html:not(.dark) .tools .menu-link:hover {
+  border-color: var(--green-ink);
+  color: var(--green-ink);
+}
+html:not(.dark) .theme-toggle:hover,
+html:not(.dark) .theme-toggle:focus-visible {
+  background: #12284F;
+  border-color: #12284F;
+  color: #ffffff;
+}
+html:not(.dark) .prelude-surface {
+  background: radial-gradient(ellipse 92% 96% at 96% 10%, rgb(26 54 104 / .10), #F7F8FA 58%);
+}
+
+/* Origin Story & 3-Region / 8-Factory Overlay in Light Mode */
+html:not(.dark) .origin-story h2 .story-trigger:hover,
+html:not(.dark) .origin-story h2 .story-trigger.is-open,
+html:not(.dark) .origin-story h2 .story-trigger::after {
+  color: var(--green-ink);
+}
+html:not(.dark) .origin-gallery-overlay:not([data-mode="regions"]):not([data-mode="factories"]) {
+  background: rgb(247 248 250 / .88);
+  border-right: 1px solid rgb(26 54 104 / .14);
+}
+html:not(.dark) .origin-gallery-head {
+  border-bottom-color: rgb(26 54 104 / .14);
+  color: var(--ink);
+}
+html:not(.dark) .origin-gallery-title { color: var(--green-ink); }
+html:not(.dark) .origin-gallery-close {
+  border-color: rgb(26 54 104 / .22);
+  background: rgb(255 255 255 / .88);
+  color: var(--ink);
+}
+html:not(.dark) .origin-gallery-close:hover {
+  border-color: var(--green-ink);
+  background: var(--green-ink);
+  color: #fff;
+}
+html:not(.dark) .origin-slot {
+  border-color: rgb(26 54 104 / .16);
+  background: linear-gradient(145deg, rgb(255 255 255 / .92), rgb(238 242 248 / .84));
+  color: var(--ink);
+}
+html:not(.dark) .origin-slot .slot-code { color: var(--green-ink); }
+html:not(.dark) .origin-slot .slot-name { color: var(--ink); }
+html:not(.dark) .origin-slot .slot-hint { color: rgb(26 54 104 / .62); }
+
+/* Identity (#identity) inline panels & hover previews in Light Mode */
+html:not(.dark) .hover-print {
+  border-color: rgb(26 54 104 / .16);
+  box-shadow: 0 22px 52px -22px rgb(26 54 104 / .24), inset 0 1px 0 rgb(255 255 255 / .7);
+}
+html:not(.dark) .logo-print {
+  background: rgb(255 255 255 / .88);
+}
+html:not(.dark) .palette-print {
+  background: linear-gradient(128deg, rgb(26 54 104 / .86) 0%, rgb(26 54 104 / .62) 34%, rgb(255 255 255 / .86) 64%, rgb(76 183 72 / .82) 100%);
+}
+html:not(.dark) .type-print {
+  background: rgb(255 255 255 / .9);
+  color: #1A3668;
+  border-color: rgb(26 54 104 / .2);
+}
+html:not(.dark) .id-stage {
+  --id-accent: var(--green-ink);
+  --id-line: rgb(26 54 104 / .16);
+  --id-muted: rgb(26 54 104 / .66);
+  --id-soft: rgb(255 255 255 / .72);
+}
+html:not(.dark) .id-logo-surface.is-light {
+  background: #fff;
+  border: 1px solid rgb(26 54 104 / .13);
+}
+html:not(.dark) .id-swatch.is-white {
+  border: 1px solid rgb(26 54 104 / .2);
+  box-shadow: 0 10px 26px -14px rgb(26 54 104 / .18);
+}
+html:not(.dark) .id-type-input-wrap {
+  background: rgb(255 255 255 / .78);
+  border-color: rgb(26 54 104 / .18);
+}
+html:not(.dark) .id-type-input-wrap:hover { border-color: rgb(26 54 104 / .4); }
+html:not(.dark) .id-close:hover {
+  background: rgba(26, 54, 104, .09);
+  border-color: #1A3668;
+  color: #1A3668;
+}
+
+/* Product Stage (#range): Unified Dark Mode UI across both Light & Dark themes */
+html:not(.dark) #range.mana-stage {
+  color: #eef3fb;
+  --m-line: rgb(232 241 255 / .18);
+  --m-muted: rgb(232 241 255 / .64);
+  --m-glass: rgb(255 255 255 / .06);
+  --mana-wm-color: #ffffff;
+}
+
+/* E-Commerce (#commerce: Shopee & TikTok inline Studios) in Light Mode */
+html:not(.dark) .ec-btn {
+  border-color: rgb(26 54 104 / .22);
+  background: rgb(255 255 255 / .78);
+  color: var(--ink);
+}
+html:not(.dark) .ec-btn:hover {
+  border-color: #1A3668;
+  background: rgba(26, 54, 104, .09);
+}
+html:not(.dark) .ec-stage {
+  --id-accent: var(--green-ink);
+  --id-line: rgb(26 54 104 / .16);
+  --id-muted: rgb(26 54 104 / .66);
+  --id-soft: rgb(255 255 255 / .78);
+}
+html:not(.dark) .ec-col-label,
+html:not(.dark) .ec-spec-row span,
+html:not(.dark) .ec-tt-meter-head span {
+  color: var(--green-ink);
+}
+html:not(.dark) .ec-chip {
+  border-color: rgb(26 54 104 / .2);
+  background: rgb(255 255 255 / .6);
+}
+html:not(.dark) .ec-chip:hover {
+  color: var(--ink);
+  border-color: rgb(26 54 104 / .46);
+}
+html:not(.dark) .ec-chip.is-active {
+  border-color: #1A3668;
+  background: #1A3668;
+  color: #ffffff;
+}
+html:not(.dark) .ec-cobrand { border-left-color: var(--green-ink); }
+html:not(.dark) .ec-tt-pptx {
+  border: 1px solid rgb(26 54 104 / .15);
+  box-shadow: 0 18px 42px -20px rgb(26 54 104 / .24);
+}
+
+/* Creative Vertical Tail (#manifesto -> .cr-divider -> #guide) & Footer Mat in Light Mode */
+html:not(.dark) .creative-tail {
+  --cr-paper: #0F1B2E;
+  --cr-gold: #1A3668;
+  background: var(--page-light-paper);
+  color: #0F1B2E;
+}
+html:not(.dark) .creative-tail .cr-guide-runway {
+  background: var(--page-light-paper);
+  box-shadow: 0 -24px 60px rgba(15, 23, 38, .14);
+}
+html:not(.dark) .creative-tail .cr-note { color: #36455E; }
+html:not(.dark) .creative-tail .cr-action {
+  background: #1A3668;
+  color: #FFFFFF;
+}
+html:not(.dark) .creative-tail .cr-divider::before,
+html:not(.dark) .creative-tail .cr-divider::after {
+  background: rgb(26 54 104 / .24);
+}
+html:not(.dark) .creative-tail .cr-divider-logo {
+  filter: invert(1) hue-rotate(180deg) contrast(1.08);
+}
+html:not(.dark) .creative-tail .cr-preview p { color: #3C4C66; }
+html:not(.dark) .creative-tail .cr-preview h3 em { color: var(--green-ink); }
+html:not(.dark) .creative-tail .cr-rules nav { border-bottom-color: rgb(26 54 104 / .24); }
+html:not(.dark) .creative-tail .cr-rules .cr-roll { border-top-color: rgb(26 54 104 / .24); }
+html:not(.dark) .creative-tail .cr-rules .cr-roller > span::after { color: var(--green-ink); }
+html:not(.dark) .creative-tail .cr-rules .cr-meta { color: #3C4C66; }
+/* Full-bleed edge-to-edge botanical finale footer in Light Mode */
+html:not(.dark) footer#resources.creative-footer {
+  background: #0b0b0b;
+  padding: 0;
+}
+html:not(.dark) footer#resources.creative-footer .cr-finish {
+  border-radius: 0;
+  width: 100%;
+  min-height: 100svh;
+}
+
+html:not(.dark) .tools .sign { color: #0F1726; }
+.dark .kf-footer-glass {
+  box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+/* Frosted White-Blue Glass Footer in Light Mode (keep Dark Mode untouched) */
+html:not(.dark) .kf-footer-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .74) 0%, rgba(230, 241, 252, .68) 58%, rgba(234, 248, 238, .66) 100%);
+  border: 1px solid rgba(26, 54, 104, .14);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 -18px 50px -22px rgba(26, 54, 104, .16), inset 0 1px 0 rgba(255, 255, 255, .88);
+  color: #0F1B2E;
+}
+html:not(.dark) .kf-footer-logo img {
+  filter: invert(1) hue-rotate(180deg) contrast(1.08);
+}
+html:not(.dark) .kf-col-head {
+  color: var(--green-ink);
+}
+html:not(.dark) .kf-col a {
+  color: rgba(15, 27, 46, .86);
+}
+html:not(.dark) .kf-col a:hover,
+html:not(.dark) .kf-col a:focus-visible {
+  color: var(--green-ink);
+}
+html:not(.dark) .kf-col-sub {
+  border-top-color: rgba(26, 54, 104, .12);
+}
+html:not(.dark) .kf-contact-item small {
+  color: rgba(26, 54, 104, .68);
+}
+html:not(.dark) .kf-contact-item strong {
+  color: #0F1B2E;
+}
+html:not(.dark) .kf-contact-note {
+  color: rgba(15, 27, 46, .62);
+}
+html:not(.dark) .kf-socials a {
+  border-color: rgba(26, 54, 104, .22);
+  background: rgba(255, 255, 255, .45);
+  color: #1A3668;
+}
+html:not(.dark) .kf-socials a:hover,
+html:not(.dark) .kf-socials a:focus-visible {
+  border-color: #1A3668;
+  background: rgba(26, 54, 104, .10);
+  color: #1A3668;
+}

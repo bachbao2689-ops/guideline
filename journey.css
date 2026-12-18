@@ -1,0 +1,177 @@
+/* The map and labels share the 3400 × 1280 coordinate space of the artboard. */
+.journey {
+  --cream: #ffffff;
+  --coffee: #56372a;
+  --narrow: "BarlowCondensed", "Arial Narrow", var(--display);
+  --serif: Georgia, "Times New Roman", serif;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-height: 100svh;
+  padding: max(64px, 3.8vw) 0 max(14px, .7vw);
+  background: transparent;
+  color: var(--cream);
+  font: 500 max(16px, .85vw)/1.25 var(--display);
+  text-align: center;
+}
+.journey-film, .journey::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 1024px) {
+  .journey-film {object-position: 50% 35%}
+}
+.journey::before {
+  content: "";
+  background: linear-gradient(#0006, #0007 51%, #0006 72%, #0006);
+  z-index: -1;
+}
+#origin-title {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: center;
+  gap: .16em;
+  font: 700 max(66px, 5.18vw)/1.05 var(--narrow);
+  letter-spacing: -.042em;
+  text-transform: uppercase;
+}
+#origin-title span {white-space: nowrap}
+#origin-title small {
+  font: 400 .48em/1 var(--display);
+  letter-spacing: -.07em;
+  display: inline-block;
+  vertical-align: .33em;
+  transform: scaleX(.75);
+  margin-inline: -.14em;
+}
+.journey-rail {
+  overflow: clip;
+  margin-top: .35vw;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.journey-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3400 / 1280;
+}
+.journey-map :is(canvas, img, ol) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+.journey-map canvas {visibility: hidden; touch-action: auto}
+.journey.is-live canvas {visibility: visible}
+.journey.is-live .journey-map img,
+.journey.is-loading .journey-map img {visibility: hidden}
+.journey.is-waiting :is(h2, ol) {opacity: 0}
+.journey.is-waiting:focus-within :is(h2, ol) {opacity: 1}
+.journey-map ol {
+  pointer-events: none;
+  list-style: none;
+  font: 400 max(14px, .7vw)/1.2 var(--serif);
+  text-shadow: 0 1px 6px #000;
+}
+.journey-map li {position: absolute; translate: -50% -50%; white-space: nowrap}
+.journey-map li:first-child {left: 25.75%; top: 97%}
+.journey-map li:nth-child(2) {left: 41.5%; top: 56%}
+.journey-map li:nth-child(3) {left: 58%; top: 84%}
+.journey-map li:nth-child(4) {left: 74.2%; top: 53%}
+.journey-map a {pointer-events: auto; display: grid; align-items: center; min-height: 44px}
+.journey-caption {
+  position: relative;
+  justify-items: center;
+  display: grid;
+  gap: max(22px, 1.7vw);
+  width: min(35vw, 42em);
+  max-width: 90%;
+  justify-self: center;
+  margin-top: -1.7vw;
+}
+.journey-caption p {text-wrap: balance; text-shadow: 0 1px 5px #000, 0 0 16px #0008}
+.journey :is(a:focus-visible, button:focus-visible) {outline-color: currentColor}
+.journey :is(li, p) a:is(:hover, :focus-visible) {text-decoration: underline; text-underline-offset: .25em}
+.journey-cta {
+  --height: max(46px, 2.25vw);
+  display: grid;
+  grid-template-columns: auto calc(1.2 * var(--height));
+  height: var(--height);
+  font-size: max(14px, .63vw);
+}
+.journey-cta :is(span, svg), .journey-pause {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--coffee);
+  transition: color .35s, background-color .35s;
+}
+.journey-cta span {padding-inline: 1.6em}
+.journey-cta svg {
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--height) * .32);
+  background: var(--coffee);
+  color: var(--cream);
+}
+.journey-cta:is(:hover,:focus-visible) span {background: var(--coffee); color: var(--cream)}
+.journey-cta:is(:hover,:focus-visible) svg {background: var(--cream); color: var(--coffee)}
+.journey-cta:is(:hover,:focus-visible) path {animation: journey-arrow .55s var(--ease)}
+@keyframes journey-arrow {45% {transform: translateX(110%)} 46% {transform: translateX(-110%)}}
+.journey-pause {
+  position: absolute;
+  bottom: max(18px, 1vw);
+  right: 1.8vw;
+  width: 44px;
+  height: 44px;
+  background: #180e0959;
+  color: var(--cream);
+}
+.journey-pause:hover {background: var(--coffee)}
+.journey-pause svg {width: 16px}
+.journey-pause:not(.paused) path:last-child, .journey-pause.paused path:first-child {display: none}
+
+@media (max-width: 1023px) {
+  .journey {padding-block: max(72px, 9vw) max(44px, 6vw)}
+  .journey-film {object-position: 50% 50%}
+  #origin-title {font-size: clamp(50px, 11.3vw, 86px)}
+  .journey-rail {overflow: auto hidden; margin-top: 2rem}
+  .journey-rail::-webkit-scrollbar {display: none}
+  .journey-rail:focus-visible {outline-offset: -3px; outline-color: var(--cream)}
+  .journey-map {width: clamp(1100px, calc(921px + 45.8vw), 133vw)}
+  .journey-map li:first-child {top: 95%}
+  .journey-caption {margin-top: clamp(28px, 5vw, 52px); width: min(85%, 460px)}
+  .journey-pause {bottom: 6vw; right: 3vw}
+}
+@media (max-width: 540px) {
+  #origin-title {grid-auto-flow: row; font-size: 14.8vw; gap: 0}
+  .journey-map {width: clamp(930px, 258vw, 1100px)}
+  .journey-caption {width: 86%}
+  .journey-pause {bottom: 14px}
+}
+@media print {
+  .journey {min-height: auto; padding: 1rem; color: black; background: white; break-inside: avoid}
+  .journey::before, .journey-film, .journey-pause, .journey-cta, .journey-map canvas {display: none}
+  .journey-map {width: 100%; background: #2b1b14; print-color-adjust: exact}
+  .journey .journey-map img {visibility: visible}
+  .journey.is-waiting :is(h2, ol) {opacity: 1}
+  .journey-map ol {color: var(--cream); font-size: 9pt}
+  .journey-caption {margin-top: 1rem; width: auto}
+  .journey-caption p {text-shadow: none}
+}
+
+/* Ver 2 horizontal track integration */
+#farm.cr-origin { --width: 100vw; background: transparent; overflow: clip; z-index: 4; }
+html:not(.has-journey) #farm.cr-origin { padding-bottom: 0; width: 100%; }
+html:not(.has-journey) #farm.cr-origin .land.journey { height: auto; min-height: 100svh; }

@@ -2,151 +2,927 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>K COFFEE — Brand &amp; E-Commerce Guideline 2026</title>
-  <meta name="description" content="Từ vùng trồng đến gian hàng. Cẩm nang hình ảnh, nhận diện và thương mại điện tử K COFFEE năm 2026.">
+  <meta name="description" content="Từ vùng trồng đến gian hàng. Cẩm nang nhận diện, hình ảnh và thương mại điện tử K COFFEE.">
   <link rel="icon" href="assets/logo/logo-round.svg">
-  <link rel="preload" as="font" href="assets/fonts/BarlowCondensed-Bold.ttf" type="font/ttf" crossorigin>
-  <link rel="preload" as="font" href="assets/fonts/PinyonScript-Regular.ttf" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Barlow-Italic.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=110">
+  <link rel="stylesheet" href="journey.css?v=3">
   <link rel="stylesheet" href="guide.css">
-  <script src="motion.js" defer></script>
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="theme.css?v=42" media="screen">
+  <script src="theme.js?v=29" defer></script>
+  <script src="guide.js" defer></script>
+  <script src="motion.js?v=66" defer></script>
+  <script src="story.js?v=51" defer></script>
+  <script src="journey.js?v=5" defer></script>
+  <style id="creative-banner-styles">
+#people .creative-intro-details {
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  align-items:center;
+  gap:clamp(20px, 4vw, 72px);
+  margin:22svh 14vw 0;
+}
+#people .ec-triggers {
+  grid-auto-flow:row;
+  justify-self:center;
+  gap:clamp(12px, 1.4vw, 26px);
+  width:min(100%, clamp(205px, 18.2vw, 370px));
+  margin-inline-start:6vw;
+  scroll-margin-block-start:80px;
+}
+#people .ec-btn {
+  grid-template-columns:auto max-content;
+  grid-auto-flow:row;
+  justify-content:center;
+  gap:clamp(8px, .7vw, 14px);
+  min-height:clamp(46px, 4.3vw, 84px);
+  padding:12px 16px;
+  border-color:#efede7;
+  background:#efede7;
+  color:#0f1726;
+  font:600 clamp(14px, 1.04vw, 20px)/1.15 var(--display);
+}
+#people .ec-btn:hover {border-color:#fff;background:#fff}
+#people .ec-brand-ico {width:1.25em;height:1.25em}
+#commerce-tools {
+  width:min(96vw, 1720px);
+  max-width:none;
+  max-height:92dvh;
+  margin:auto;
+  padding:0;
+  border:0;
+  border-radius:12px;
+  background:var(--paper);
+  color:var(--ink);
+  font:400 1rem/1.35 var(--display);
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+.dark #commerce-tools {
+  --paper:var(--page-dark-surface);
+  --ink:var(--page-light-ink);
+  color-scheme:dark;
+}
+#commerce-tools::backdrop {background:rgb(3 12 12 / .73)}
+#commerce-tools .ec-stage {height:auto;min-height:min(660px, 88dvh)}
+#commerce-tools .ec-head-brand h3 {margin:0}
+#commerce-tools [data-ec-close] {min-height:44px}
+@media (max-width:1120px) {
+  #commerce-tools .ec-grid-tiktok {grid-template-columns:minmax(0, 1fr)}
+  #commerce-tools .ec-phone-916 {width:min(100%, clamp(259px, 42.75svh, 416px));height:auto}
+  #commerce-tools .ec-tt-pptx {max-width:100%;height:auto;max-height:74dvh}
+}
+@media (max-width:809px) {
+  #people .creative-intro-details {grid-template-columns:minmax(0, 1fr);margin:19svh 7vw 0}
+  #people .ec-triggers {justify-self:start;margin-inline-start:0}
+  #commerce-tools .ec-sp-chapters {overflow-x:auto}
+  #commerce-tools .ec-head-brand h3 {font-size:clamp(19px, 5vw, 26px)}
+}
+@media print {
+  #people .ec-triggers,#commerce-tools {display:none}
+}
+
+@font-face {font-family:CreativeCondensed;src:url("assets/fonts/BarlowCondensed-Bold.ttf");font-weight:700;font-display:swap}
+@font-face {font-family:CreativePinyon;src:url("assets/creative-banner/PinyonScript-Regular.ttf");font-display:swap}
+.has-journey #people {
+  overflow:clip;
+  background:#08140f;
+}
+#people .opening {
+  overflow:clip;
+  --paper:#efede7;
+  --gold:#ddc78d;
+  --edge:clamp(16px,1.875vw,48px);
+  --mono:'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace;
+  --narrow:CreativeCondensed,'Arial Narrow',var(--display);
+  --script:CreativePinyon,Georgia,serif;
+  position:relative;
+  isolation:isolate;
+  background:#08140f;
+  color:var(--paper);
+  font:400 clamp(.875rem,1.05vw,1.1rem)/1.4 var(--mono);
+}
+#people .opening::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  opacity:.16;
+  background:url("assets/creative-banner/grain.webp");
+}
+#people .display {font:700 1em/1 var(--narrow);text-transform:uppercase;letter-spacing:-.023em;font-kerning:none}
+#people .display em {font:400 1em/1 var(--script);text-transform:none;letter-spacing:0;color:var(--gold)}
+#people .field {position:absolute;inset:0;overflow:clip;z-index:-1}
+#people .landscape {position:absolute;inset:-3%;height:106%}
+#people .landscape img {width:100%;height:100%;object-fit:fill}
+#people .name {font-size:2em;height:100svh;padding:0 1.45vw 1.3vw;display:grid;grid-template-columns:1.2fr 1.07fr 1.07fr repeat(4,.88fr);align-items:end;gap:1.25vw}
+#people .name > span:first-child {margin-right:1.6vw}
+#people .name > span {height:min(25.5vw,63svh)}
+#people .name svg {display:block;width:100%;height:100%;fill:currentColor}
+#people .story {padding:39svh var(--edge) 6svh;outline:none;position:relative}
+#people .story .display {font-size:clamp(2rem,7.65vw,13rem);line-height:1.12;letter-spacing:-.02em}
+#people .story .display > span {display:block}
+#people .intro-copy small {font:600 .21em/2.5 var(--mono);vertical-align:top}
+#people .statement {margin:22svh 0 0 14vw}
+#people .statement em {font-size:.92em}
+#people .foreword {max-width:39ch;font-size:clamp(.92rem,1.08vw,1.12rem);text-shadow:0 1px 9px #000}
+#people .foreword p+p {margin-top:1.3em}
+#people .foreword span {opacity:.78}
+#people .meta {display:grid;grid-auto-flow:column;justify-content:space-between;align-items:center;text-transform:uppercase}
+#people .meta > :nth-child(2):not(:last-child) {position:absolute;left:50%;transform:translateX(-50%)}
+#people .story .meta {margin-top:30svh}
+
+@media (max-width:809px) {
+  #people .name {position:relative;grid-template-columns:1.15fr 1fr 1fr repeat(4,.92fr);gap:1.7vw;padding:0 1.6vw 5.6svh}
+  #people .name > span {height:32vw}
+  #people .story {padding-top:26svh}
+  #people .story .display {font-size:9.6vw;line-height:1.14}
+  #people .statement {margin:19svh 0 0 7vw}
+  #people .story .meta {margin-top:24svh}
+  #people .meta {font-size:clamp(.75rem,2.8vw,.875rem)}
+}
+@media (max-height:500px) and (orientation:landscape) {
+  #people .name > span {height:24vw;max-height:54svh}
+}
+@media print {
+  #people .opening {background:white;color:black}
+  #people .field,#people .opening::after {display:none}
+  #people .name {height:auto;padding:0}
+  #people .story {padding:2rem}
+  #people .story * {margin-block:1rem}
+}
+</style>
+  
 </head>
 <body>
-  <a href="#story" class="skip">Đến nội dung</a>
-  <header class="mast" data-intro="nav">
-    <a class="signature" href="#p01" aria-label="K COFFEE — Về đầu trang"><img src="assets/logo/k-coffee.svg" alt="K COFFEE"></a>
-    <nav aria-label="Điều hướng chính">
-      <a class="roll" href="#p01" aria-current="location">Mở đầu</a>
-      <a class="roll" href="#origin">Nguồn gốc</a>
-      <a class="roll" href="#identity">Nhận diện</a>
-      <a class="roll" href="#directory">Mục lục</a>
-    </nav>
-    <span>[2026]</span>
+  <a class="skip" href="#story">Đến nội dung</a>
+  <div class="ambient-aura" aria-hidden="true">
+    <div class="aura-blue-top"></div>
+    <div class="aura-green-top"></div>
+    <div class="aura-blue-bottom"></div>
+    <div class="aura-green-bottom"></div>
+  </div>
+  <div class="prelude" hidden aria-hidden="true">
+    <div class="prelude-surface"></div>
+    <div class="stamp">
+      <span class="brand-mark" aria-hidden="true">
+        <img class="brand-logo-light" src="assets/logo/logo-full-color.svg" width="128" height="38" alt="">
+        <img class="brand-logo-dark" src="assets/logo/logo-white.svg" width="128" height="38" alt="">
+      </span>
+      <div class="stamp-sign"><em>brand</em><span class="invert">Guide</span></div>
+    </div>
+    <span class="percent">0%</span>
+  </div>
+  <header class="tools">
+    <a class="home-link" href="#p01" aria-label="K COFFEE — Về đầu trang">
+      <span class="brand-mark" aria-hidden="true">
+        <img class="brand-logo-light" src="assets/logo/logo-full-color.svg" width="128" height="38" alt="">
+        <img class="brand-logo-dark" src="assets/logo/logo-white.svg" width="128" height="38" alt="">
+      </span>
+    </a>
+    <div class="theme-controls">
+      <button type="button" id="theme-toggle" class="theme-toggle" hidden>
+        <span class="theme-icon-wrap" data-theme-icon aria-hidden="true">
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M4.93 4.93l1.63 1.63M17.44 17.44l1.63 1.63M2.5 12h2.3M19.2 12h2.3M4.93 19.07l1.63-1.63M17.44 6.56l1.63-1.63"/></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.2A8.2 8.2 0 1 1 9.8 3.6a6.4 6.4 0 0 0 10.6 10.6Z"/></svg>
+        </span>
+        <span data-theme-label>Sáng</span>
+      </button>
+      <a class="menu-link" href="#directory">Mục lục</a>
+    </div>
+    <a class="sign" href="#p14" aria-label="Tài nguyên thương hiệu"><em>brand</em><span class="invert"><span>Guide</span></span></a>
   </header>
   <main>
-    <section id="p01" class="opening" data-progress="pin">
-      <div class="field" aria-hidden="true">
-        <div class="landscape" data-intro="photo">
-          <img src="assets/clean/harvest-clean.jpg" alt="" fetchpriority="high">
-        </div>
-      </div>
-      <h1 class="name" aria-label="K COFFEE Việt Nam">
-        <span data-intro="mark"><svg viewBox="0 0 150 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H47V119L100 0H150L91 130L150 300H98L59 181L47 206V300H0Z"/></svg></span>
-        <span data-intro="mark"><svg viewBox="0 0 150 300" preserveAspectRatio="none" aria-hidden="true"><path d="M150 103H102V75C102 35 48 35 48 75V225C48 265 102 265 102 225V197H150V225C150 325 0 325 0 225V75C0 -25 150 -25 150 75Z"/></svg></span>
-        <span data-intro="mark"><svg viewBox="0 0 150 300" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" d="M0 75C0 -25 150 -25 150 75V225C150 325 0 325 0 225ZM48 75V225C48 265 102 265 102 225V75C102 35 48 35 48 75Z"/></svg></span>
-        <span class="seal" data-intro="caption" aria-hidden="true">Việt<br>Nam</span>
-        <span data-intro="mark"><svg viewBox="0 0 135 300" preserveAspectRatio="none" aria-hidden="true"><path id="letter-f" d="M0 0H135V46H48V128H124V174H48V300H0Z"/></svg></span>
-        <span data-intro="mark"><svg viewBox="0 0 135 300" preserveAspectRatio="none" aria-hidden="true"><use href="#letter-f"/></svg></span>
-        <span data-intro="mark"><svg viewBox="0 0 135 300" preserveAspectRatio="none" aria-hidden="true"><path id="letter-e" d="M0 0H135V46H48V126H124V172H48V254H135V300H0Z"/></svg></span>
-        <span data-intro="mark"><svg viewBox="0 0 135 300" preserveAspectRatio="none" aria-hidden="true"><use href="#letter-e"/></svg></span>
-      </h1>
-      <div id="story" class="story" tabindex="-1">
-        <h2 class="intro-copy display">
-          <span><span data-reveal="letters">K COFFEE</span> <small>[2026]</small> <span data-reveal="letters" data-delay="110">Brand &amp;</span></span>
-          <span data-reveal="letters">E-Commerce Guideline ↓</span>
-        </h2>
-        <p class="statement display">
-          <span data-reveal="letters">Từ vùng trồng</span>
-          <span><em data-reveal="line">đến</em> <span data-reveal="letters">từng gian hàng.</span></span>
-        </p>
-        <div class="foreword" data-reveal="fade">
-          <p><b>K COFFEE</b> <span>/ PHÚC SINH</span></p>
-          <p>Sơn La, Đắk Lắk, Lâm Đồng. Ba vùng trồng là nơi bắt đầu câu chuyện cà phê của chúng tôi.</p>
-          <p>Trên gian hàng, câu chuyện ấy bắt đầu bằng một bức ảnh.</p>
-        </div>
-        <div class="meta" data-reveal="line"><span>[PHÚC SINH]</span><a class="roll" href="#origin">[CUỘN XUỐNG]</a><span>[TỪ 2001]</span></div>
-      </div>
-    </section>
-
-    <section class="origin" id="origin" aria-labelledby="origin-title">
-      <div class="pair" data-progress>
-        <h2 id="origin-title" class="display">
-          <span data-reveal="line">Vùng trồng</span>
-          <span class="seal" aria-hidden="true" data-reveal="fade">Cà<br>phê</span>
-          <span data-reveal="line">Sản phẩm</span>
-        </h2>
-        <a class="work" aria-label="Phúc Sinh và ba vùng trồng" href="#p02">
-          <figure>
-            <div class="print" data-reveal="photo">
-              <img src="assets/clean/cherries-clean.jpg" alt="Những quả cà phê chín đỏ vừa thu hái trên tay người trồng" loading="lazy" data-parallax="8">
+    <div data-journey>
+      <div data-viewport>
+        <div class="origin-region-backdrop" data-region-backdrop aria-hidden="true"><img data-region-backdrop-img class="is-active" src="assets/origin/region-sonla-bg.jpg?v=2" alt=""><img data-region-backdrop-img src="" alt=""></div>
+        <div data-track>
+          <section data-scene class="cover" id="p01">
+            <a class="home-link" data-intro="mark" href="#p01" aria-label="K COFFEE — Về đầu trang">
+              <span class="brand-mark" aria-hidden="true">
+                <img class="brand-logo-light" src="assets/logo/logo-full-color.svg" width="128" height="38" alt="">
+                <img class="brand-logo-dark" src="assets/logo/logo-white.svg" width="128" height="38" alt="">
+              </span>
+            </a>
+            <nav class="edge-nav" aria-label="Chương chính">
+              <a data-intro="menu" href="#story">Câu chuyện</a>
+              <a data-intro="menu" href="#identity">Nhận diện</a>
+              <a data-intro="menu" href="#range">Sản phẩm</a>
+              <a data-intro="menu" href="#directory">Mục lục</a>
+            </nav>
+            <a class="side-label" href="#farm" data-intro="line">Mở đầu</a>
+            <div class="cover-copy">
+              <h1 aria-label="Cà phê Việt Nam, từ vùng trồng đến từng gian hàng">
+                <span><span data-intro="title">Cà phê</span><span data-intro="title">Việt Nam</span></span>
+                <span><span data-intro="title">Từ vùng</span><span data-intro="title">trồng</span></span>
+                <span><span data-intro="title">Đến từng</span><em data-intro="title">gian hàng</em></span>
+              </h1>
+              <p data-intro="line">Sơn La, Đắk Lắk và Lâm Đồng là ba vùng trồng của K COFFEE. Trên gian hàng, câu chuyện ấy bắt đầu bằng một bức ảnh.</p>
             </div>
-            <figcaption><span>Phúc Sinh</span><span>3 vùng trồng</span></figcaption>
-          </figure>
-        </a>
-        <a class="work" aria-label="Sáu dòng sản phẩm K COFFEE" href="#p03">
-          <figure>
-            <div class="print blue" data-reveal="photo">
-              <img src="assets/pptx/image44.png" alt="Hộp cà phê Blue Son La" loading="lazy" data-parallax="7">
+            <span class="copyright" data-intro="line">K COFFEE ©2026</span>
+            <a class="sign" href="#p14" aria-label="Tài nguyên thương hiệu"><em data-intro="mark">brand</em><span class="invert" data-intro="mark"><span>Guide</span></span></a>
+          </section>
+          <section data-scene class="montage cr-origin" id="farm" aria-labelledby="origin-title">
+            <div class="land journey" id="origin">
+              <video class="journey-film" muted loop playsinline preload="metadata" aria-hidden="true">
+                <source src="assets/journey/hai_caphe.webm" type="video/webm">
+                <source src="assets/journey/hai-cahe-v2.mp4" type="video/mp4">
+              </video>
+              <h2 id="origin-title" aria-label="Từ hạt đến tách cà phê">
+                <span><small>Từ</small> Hạt</span>
+                <span><small>đến</small> Tách cà phê</span>
+              </h2>
+              <div class="journey-rail" role="group" aria-label="Bốn chặng từ hạt đến tách cà phê">
+                <div class="journey-map">
+                  <img src="assets/journey/cycle.webp" width="3400" height="1280" alt="" loading="lazy">
+                  <canvas width="3400" height="1280" aria-hidden="true"></canvas>
+                  <ol>
+                    <li><a href="#p02" aria-label="Vùng trồng — Phúc Sinh và ba vùng trồng">Vùng trồng</a></li>
+                    <li>Rang</li>
+                    <li>Phối trộn</li>
+                    <li>Thưởng thức</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="journey-caption">
+                <p>Từ quả chín đỏ đến hạt rang nâu, mỗi chặng có một màu riêng. Giữ đúng những sắc màu ấy trong <a href="#p04" aria-label="Từng bức ảnh — Thử bố cục ảnh">từng bức ảnh</a>.</p>
+              </div>
+              <button class="journey-pause" type="button" aria-label="Tạm dừng chuyển động" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+                  <path d="M7 4v16l13-8z"/>
+                </svg>
+              </button>
             </div>
-            <figcaption><span>K COFFEE</span><span>6 dòng sản phẩm</span></figcaption>
-          </figure>
-        </a>
-      </div>
-      <div class="note" data-reveal="fade">
-        <p>Để người xem nhận ra sản phẩm ngay trên màn hình nhỏ, giữ đúng màu bao bì và dành khoảng trống quanh nhãn.</p>
-        <a class="action roll" href="#p04">Thử bố cục ảnh</a>
-      </div>
-    </section>
+          </section>
+          <section data-scene class="origin-story" id="story" tabindex="-1">
+            <div class="origin-milestones">
+              <div class="origin-milestone" data-reveal="line" data-lock-step="m1">
+                <strong class="milestone-num">25 NĂM</strong>
+                <span class="milestone-desc">Xuất khẩu nông sản Việt từ 2001</span>
+              </div>
+              <div class="origin-milestone" data-reveal="line" data-lock-step="m2">
+                <strong class="milestone-num">120+</strong>
+                <span class="milestone-desc">Quốc gia: Pháp, Đức, Ý, Mỹ, Nga, Trung Đông, Úc…</span>
+              </div>
+            </div>
+            <h2>
+              <button type="button" class="story-trigger" data-origin-panel="regions" aria-expanded="false" aria-controls="origin-gallery-panel">
+                <span data-reveal="title" data-lock-step="1">Ba vùng trồng.</span>
+              </button>
+              <button type="button" class="story-trigger" data-origin-panel="factories" aria-expanded="false" aria-controls="origin-gallery-panel">
+                <span data-reveal="title" data-lock-step="2">Tám nhà máy.</span>
+              </button>
+              <span data-reveal="title" data-lock-step="3">Từ Việt Nam</span>
+              <span data-reveal="title" data-lock-step="3b">đến 120 nước.</span>
+            </h2>
+            <div class="origin-region-panel" data-region-panel hidden>
+              <div class="origin-region-head">
+                <button type="button" class="origin-region-heading" data-region-close-title aria-label="Quay lại câu chuyện">Ba vùng trồng.</button>
+                <button type="button" class="origin-region-close" data-region-close aria-label="Đóng bản đồ">Đóng ×</button>
+              </div>
+              <div class="origin-region-detail">
+                <div class="origin-photo-slot" data-region-photo-slot>
+                  <div class="origin-photo-inner">
+                    <figure class="origin-region-photo">
+                      <img src="" alt="" data-region-img class="is-active" decoding="async"><img src="" alt="" data-region-img decoding="async">
+                    </figure>
+                  </div>
+                </div>
+                <div class="origin-region-intro" data-region-intro>
+                  <p class="origin-region-kicker" data-region-intro-kicker>PHÚC SINH FARM · RAINFOREST ALLIANCE</p>
+                  <p class="origin-region-prompt" data-region-intro-prompt>Di chuột hoặc chọn một vùng trồng trên bản đồ Việt Nam để xem hình ảnh và địa chỉ nông trại.</p>
+                </div>
+                <div class="origin-region-meta" data-region-card hidden>
+                  <span class="origin-region-kicker" data-region-card-kicker>PHUC SINH FARM · RAINFOREST ALLIANCE</span>
+                  <h3 class="origin-region-name" data-region-name></h3>
+                  <p class="origin-region-unit" data-region-unit></p>
+                  <p class="origin-region-addr" data-region-addr></p>
+                </div>
+                <div class="origin-region-pills" data-pills-mode="regions" role="group" aria-label="Chọn nhanh vùng trồng">
+                  <button type="button" class="origin-region-pill" data-region-pick="sonla">Sơn La</button>
+                  <button type="button" class="origin-region-pill" data-region-pick="daklak">Đắk Lắk</button>
+                  <button type="button" class="origin-region-pill" data-region-pick="lamdong">Lâm Đồng</button>
+                </div>
+                <div class="origin-region-pills is-factories" data-pills-mode="factories" role="group" aria-label="Chọn nhanh nhà máy" hidden>
+                  <button type="button" class="origin-region-pill" data-factory-pick="f1"><span>01</span> Sơn La</button>
+                  <button type="button" class="origin-region-pill" data-factory-pick="f2"><span>02</span> Đắk Lắk</button>
+                  <button type="button" class="origin-region-pill" data-factory-pick="f3"><span>03</span> Lâm Đồng</button>
+                  <button type="button" class="origin-region-pill" data-factory-pick="f4"><span>04</span> Bình Dương · Cà phê</button>
+                  <button type="button" class="origin-region-pill" data-factory-pick="f5"><span>05</span> Bình Dương · Gia vị</button>
+                  <button type="button" class="origin-region-pill" data-factory-pick="f6"><span>06</span> Tinh chất VSIP II-A</button>
+                  <button type="button" class="origin-region-pill" data-factory-pick="f7"><span>07</span> Consumers · TP. HCM</button>
+                  <button type="button" class="origin-region-pill" data-factory-pick="f8"><span>08</span> Tập đoàn · Sài Gòn</button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section data-scene class="terms" id="identity" aria-label="Quy chuẩn nhận diện">
 
-    <section class="identity" id="identity" aria-labelledby="identity-title">
-      <div class="portrait" data-progress>
-        <div class="people">
-          <img src="assets/clean/overview-2.jpg" alt="Những người trồng cà phê cầm sản phẩm K COFFEE giữa vườn cây" loading="lazy" data-parallax="15">
+            <div class="terms-menu">
+              <button type="button" class="terms-trigger" data-id-open="logo" data-id-sweep="logo">
+                <h2 data-reveal="title">Logo</h2>
+                <p>Chọn phiên bản theo màu nền. Giữ đúng tỉ lệ và khoảng trống quanh logo.</p>
+                <span class="id-row-stage id-logo-sweep" aria-hidden="true">
+                  <span class="id-sweep-item" data-sweep-item><img src="assets/logo/logo-full-color.svg" alt=""><small>LOGO CHUẨN</small></span>
+                  <span class="id-sweep-item" data-sweep-item><img src="assets/logo/logo-round.svg" alt=""><small>BIỂU TƯỢNG TRÒN</small></span>
+                  <span class="id-sweep-item" data-sweep-item><img class="is-wordmark" src="assets/logo/k-coffee.svg" alt=""><small>WORDMARK NGANG</small></span>
+                  <span class="id-sweep-item" data-sweep-item><img class="is-mono" src="assets/logo/logo-white.svg" alt=""><small>PHIÊN BẢN ĐƠN SẮC</small></span>
+                </span>
+              </button>
+              <button type="button" class="terms-trigger" data-id-open="color" data-id-color-row>
+                <span class="id-color-heading">
+                  <h2 data-reveal="title">Màu sắc</h2>
+                  <span class="id-color-grad" data-color-grad aria-hidden="true">Màu sắc</span>
+                </span>
+                <p>Xanh navy và trắng làm nền. Dành xanh lá cho điểm cần chú ý.</p>
+              </button>
+              <button type="button" class="terms-trigger" data-id-open="type" data-id-sweep="type">
+                <h2 data-reveal="title">Kiểu chữ</h2>
+                <p>Barlow Black cho tiêu đề, Bold cho ý phụ và SemiBold cho chú thích.</p>
+                <span class="id-row-stage id-type-sweep" aria-hidden="true">
+                  <span class="id-sweep-item" data-sweep-item><span class="id-type-spec is-black">K COFFEE</span><small>BARLOW BLACK · 900</small></span>
+                  <span class="id-sweep-item" data-sweep-item><span class="id-type-spec is-bold">Nguyên chất</span><small>BARLOW BOLD · 700</small></span>
+                  <span class="id-sweep-item" data-sweep-item><span class="id-type-spec is-cond">ĐẶC SẢN</span><small>BARLOW CONDENSED · 700</small></span>
+                  <span class="id-sweep-item" data-sweep-item><span class="id-type-spec is-italic">Vùng trồng</span><small>BARLOW ITALIC · 400</small></span>
+                </span>
+              </button>
+            </div>
+
+            <div class="id-stage" data-id-panel="logo" hidden>
+              <header class="id-head">
+                <div class="id-head-title">
+                  <span class="id-kicker">01 · HỆ THỐNG LOGO</span>
+                  <h3>6 phiên bản ứng dụng</h3>
+                </div>
+                <div class="id-head-actions">
+                  <div class="id-switch" id="id-logo-bg" role="group" aria-label="Đổi nền xem logo">
+                    <button type="button" class="is-active" data-id-bg="default">Nền gốc</button>
+                    <button type="button" data-id-bg="white">Trắng</button>
+                    <button type="button" data-id-bg="navy">Navy</button>
+                    <button type="button" data-id-bg="photo">Ảnh vườn</button>
+                  </div>
+                  <button type="button" class="id-close" data-id-close aria-label="Đóng">Quay lại ×</button>
+                </div>
+              </header>
+              <div class="id-logo-grid" id="id-logo-grid">
+                <figure class="id-logo-item">
+                  <div class="id-logo-surface is-light" data-orig="light"><img class="id-bg-photo" src="assets/clean/harvest-clean.jpg" alt=""><img class="id-logo-mark" src="assets/logo/logo-full-color.svg" alt="Primary Logo"></div>
+                  <figcaption><span><strong>01</strong> Primary Logo</span><a href="assets/logo/logo-full-color.svg" download="KCOFFEE-Primary.svg">SVG ↓</a></figcaption>
+                </figure>
+                <figure class="id-logo-item">
+                  <div class="id-logo-surface is-light" data-orig="light"><img class="id-bg-photo" src="assets/clean/harvest-clean.jpg" alt=""><img class="id-logo-mark" src="assets/pptx/image24.png" alt="Simplified Logo"></div>
+                  <figcaption><span><strong>02</strong> Simplified</span><a href="assets/pptx/image24.png" download="KCOFFEE-Simplified.png">PNG ↓</a></figcaption>
+                </figure>
+                <figure class="id-logo-item">
+                  <div class="id-logo-surface is-light" data-orig="light"><img class="id-bg-photo" src="assets/clean/harvest-clean.jpg" alt=""><img class="id-logo-mark" src="assets/pptx/image26.png" alt="Monochrome Logo"></div>
+                  <figcaption><span><strong>03</strong> Monochrome</span><a href="assets/pptx/image26.png" download="KCOFFEE-Monochrome.png">PNG ↓</a></figcaption>
+                </figure>
+                <figure class="id-logo-item">
+                  <div class="id-logo-surface is-navy" data-orig="navy"><img class="id-bg-photo" src="assets/clean/harvest-clean.jpg" alt=""><img class="id-logo-mark" src="assets/logo/logo-white.svg" alt="Negative Logo"></div>
+                  <figcaption><span><strong>04</strong> Negative · Âm bản</span><a href="assets/logo/logo-white.svg" download="KCOFFEE-Negative.svg">SVG ↓</a></figcaption>
+                </figure>
+                <figure class="id-logo-item">
+                  <div class="id-logo-surface is-navy" data-orig="navy"><img class="id-bg-photo" src="assets/clean/harvest-clean.jpg" alt=""><img class="id-logo-mark" src="assets/pptx/image35.png" alt="Livestream Logo"></div>
+                  <figcaption><span><strong>05</strong> Livestream</span><a href="assets/pptx/image35.png" download="KCOFFEE-Livestream.png">PNG ↓</a></figcaption>
+                </figure>
+                <figure class="id-logo-item">
+                  <div class="id-logo-surface is-light" data-orig="light"><img class="id-bg-photo" src="assets/clean/harvest-clean.jpg" alt=""><img class="id-logo-mark" src="assets/logo/logo-round.svg" alt="Badge & Brand Mark"></div>
+                  <figcaption><span><strong>06</strong> Brand Mark</span><a href="assets/logo/logo-round.svg" download="KCOFFEE-Mark.svg">SVG ↓</a></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="id-stage" data-id-panel="color" hidden>
+              <header class="id-head">
+                <div class="id-head-title">
+                  <span class="id-kicker">02 · BẢNG MÀU THƯƠNG HIỆU</span>
+                  <h3>Tỉ lệ 60 · 30 · 10</h3>
+                </div>
+                <div class="id-head-actions">
+                  <span class="id-hint">Chạm vào màu để sao chép HEX</span>
+                  <button type="button" class="id-close" data-id-close aria-label="Đóng">Quay lại ×</button>
+                </div>
+              </header>
+              <div class="id-color-grid">
+                <button type="button" class="id-color-col" data-id-copy="#1A3668">
+                  <span class="id-swatch" style="--sw:#1A3668"></span>
+                  <span class="id-color-ratio">60% · PRIMARY</span>
+                  <strong class="id-color-hex">#1A3668</strong>
+                  <span class="id-color-name">Deep Navy</span>
+                  <span class="id-color-spec">RGB 26 · 54 · 104 &nbsp;/&nbsp; CMYK 100 · 86 · 29 · 23</span>
+                  <span class="id-color-desc">Headline, typography chính và mảng nhận diện chủ đạo.</span>
+                  <span class="id-copy-state">Sao chép HEX ↗</span>
+                </button>
+                <button type="button" class="id-color-col" data-id-copy="#FFFFFF">
+                  <span class="id-swatch is-white" style="--sw:#FFFFFF"></span>
+                  <span class="id-color-ratio">30% · NEUTRAL</span>
+                  <strong class="id-color-hex">#FFFFFF</strong>
+                  <span class="id-color-name">Crisp White</span>
+                  <span class="id-color-spec">RGB 255 · 255 · 255 &nbsp;/&nbsp; CMYK 0 · 0 · 0 · 0</span>
+                  <span class="id-color-desc">Khoảng thở không gian và tương phản sắc nét cùng Navy.</span>
+                  <span class="id-copy-state">Sao chép HEX ↗</span>
+                </button>
+                <button type="button" class="id-color-col" data-id-copy="#4CB748">
+                  <span class="id-swatch" style="--sw:#4CB748"></span>
+                  <span class="id-color-ratio">10% · ACCENT</span>
+                  <strong class="id-color-hex">#4CB748</strong>
+                  <span class="id-color-name">Organic Green</span>
+                  <span class="id-color-spec">RGB 76 · 183 · 72 &nbsp;/&nbsp; CMYK 71 · 0 · 100 · 0</span>
+                  <span class="id-color-desc">CTA, điểm nhấn tương tác và tem Cam kết 3 Không.</span>
+                  <span class="id-copy-state">Sao chép HEX ↗</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="id-stage" data-id-panel="type" hidden>
+              <header class="id-head">
+                <div class="id-head-title">
+                  <span class="id-kicker">03 · KIỂU CHỮ BARLOW</span>
+                  <h3>Không warp · Không italic tagline</h3>
+                </div>
+                <div class="id-head-actions">
+                  <button type="button" class="id-close" data-id-close aria-label="Đóng">Quay lại ×</button>
+                </div>
+              </header>
+              <div class="id-type-sheet">
+                <p class="id-type-glyphs">Aa Bb Cc Dd Đđ Ee Êê Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Ôô Ơơ Pp Qq Rr Ss Tt Uu Ưư Vv Ww Xx Yy Zz &nbsp;·&nbsp; 0 1 2 3 4 5 6 7 8 9</p>
+                <div class="id-type-row">
+                  <div class="id-type-meta"><span>BARLOW BLACK · 900</span><small>48pt · Tiêu đề chính</small></div>
+                  <p class="id-type-sample is-48" id="id-tt-48">NGUYÊN CHẤT TỪ VÙNG TRỒNG — 100% CÀ PHÊ THẬT</p>
+                </div>
+                <div class="id-type-row">
+                  <div class="id-type-meta"><span>BARLOW BOLD · 700</span><small>25pt · Tiêu đề phụ</small></div>
+                  <p class="id-type-sample is-25" id="id-tt-25">NGUYÊN CHẤT TỪ VÙNG TRỒNG — 100% CÀ PHÊ THẬT</p>
+                </div>
+                <div class="id-type-row">
+                  <div class="id-type-meta"><span>BARLOW SEMIBOLD · 600</span><small>12pt · Chú thích / Spec</small></div>
+                  <p class="id-type-sample is-12" id="id-tt-12">NGUYÊN CHẤT TỪ VÙNG TRỒNG — 100% CÀ PHÊ THẬT</p>
+                </div>
+                <label class="id-type-input-wrap" for="id-type-input">
+                  <span class="id-type-tag">✎ TEST TEXT</span>
+                  <input id="id-type-input" type="text" value="NGUYÊN CHẤT TỪ VÙNG TRỒNG — 100% CÀ PHÊ THẬT" placeholder="Gõ thử tiếng Việt với font Barlow…" aria-label="Gõ thử tiếng Việt với font Barlow">
+                  <button type="button" class="id-reset-btn" id="id-type-reset">Đặt lại</button>
+                </label>
+              </div>
+            </div>
+          </section>
+          <section data-scene class="mana-stage k-blendy-stage" id="range" aria-label="Danh mục sản phẩm, 3 Không và Chứng nhận" data-sku="roast">
+            <!-- 6 Stacked Full-Viewport Slides (Blendy-style panel wipe + 5-layer parallax, K COFFEE brand mood) -->
+            <div class="k-prod-slides" data-k-slides></div>
+
+
+            <!-- Top Centered Product Switcher Bar (visible in Showcase & Detail) -->
+            <div class="mana-dock" aria-label="Chuyển nhanh dòng sản phẩm">
+              <button type="button" class="mana-dock-arrow" data-mana-prev aria-label="Sản phẩm trước">←</button>
+              <div class="mana-dock-tabs" data-mana-dock-tabs></div>
+              <button type="button" class="mana-dock-arrow" data-mana-next aria-label="Sản phẩm tiếp theo">→</button>
+              <button type="button" class="mana-pause-btn" data-mana-pause aria-label="Tạm dừng chuyển động">❚❚</button>
+              <button type="button" class="mana-back-btn" data-mana-exit-detail hidden aria-label="Quay lại xem 6 sản phẩm">← 6 sản phẩm</button>
+            </div>
+
+            <!-- Bottom-Center Caption & Tracked Detail CTA + Bottom-Corner Blendy SVG Arrows (Showcase Mode) -->
+            <button type="button" class="k-corner-arrow k-corner-arrow--prev" data-mana-prev aria-label="Sản phẩm trước">
+              <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M24 14H4M12 6l-8 8 8 8"/></svg>
+            </button>
+            <div class="k-prod-bottom mana-pack-anchor-label" data-k-bottom>
+              <span class="mana-pack-kicker" data-mana-anchor-num>01 / 06 · RANG XAY</span>
+              <strong class="mana-pack-sub" data-mana-anchor-name>Blue Son La · Specialty &amp; Horeca</strong>
+              <p class="mana-pack-line" data-mana-tagline>100% hạt cà phê rang mộc từ vùng trồng bền vững, giữ trọn màu và vị nguyên bản.</p>
+              <button type="button" class="k-shop-cta mana-detail-cue" data-mana-enter-detail>XEM CHI TIẾT</button>
+            </div>
+            <button type="button" class="k-corner-arrow k-corner-arrow--next" data-mana-next aria-label="Sản phẩm tiếp theo">
+              <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h20M16 6l8 8-8 8"/></svg>
+            </button>
+
+            <!-- Detail Mode Centered 2-Column Editorial Shell (Product + Sensory Pour/Tea/Pepper | 3 Không & Chứng nhận) -->
+            <div class="k-detail-shell">
+              <div class="k-detail-visuals" data-detail-visuals>
+                <div class="k-detail-pack">
+                  <img class="k-detail-pack-img" data-detail-img src="assets/packs/detail/blue.webp" alt="Cà phê rang xay Blue Son La" draggable="false">
+                </div>
+                <div class="k-sensory-stage" data-sensory-stage aria-hidden="true">
+                  <div class="k-sensory-shadow"></div>
+                  <img class="k-sensory-img" data-sensory-img src="assets/packs/anim-coffee-final.webp" alt="" draggable="false">
+                </div>
+              </div>
+
+              <div class="mana-reveal-column" data-mana-detail-panel tabindex="-1">
+                <div class="mana-layer mana-tno-layer" data-mana-tno-layer aria-live="polite">
+                  <div class="mana-layer-head">
+                    <h2 class="mana-layer-title" data-mana-tno-title>Cam kết 3 Không</h2>
+                  </div>
+                  <div class="mana-tno-body" data-mana-tno-body></div>
+                </div>
+
+                <div class="mana-layer mana-cert-layer" data-mana-cert-layer aria-live="polite">
+                  <div class="mana-layer-head">
+                    <h2 class="mana-layer-title" data-mana-cert-title>Chứng nhận quốc tế</h2>
+                  </div>
+                  <div class="mana-cert-body" data-mana-cert-body></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right-edge 3-Phase Vertical Progress Rail -->
+            <nav class="mana-rail" aria-label="Tiến trình xem sản phẩm">
+              <button type="button" class="mana-rail-dot is-active" data-mana-phase="0" title="Sản phẩm" aria-label="Sản phẩm"></button>
+              <button type="button" class="mana-rail-dot" data-mana-phase="1" title="Cam kết 3 Không" aria-label="Cam kết 3 Không"></button>
+              <button type="button" class="mana-rail-dot" data-mana-phase="2" title="Chứng nhận" aria-label="Chứng nhận"></button>
+            </nav>
+          </section>
+          <section id="people" data-scene aria-labelledby="creative-wordmark">
+            <div class="opening" data-vertical-inner>
+              <div class="field" aria-hidden="true">
+                <div class="landscape" data-intro="photo">
+                  <picture>
+                    <source media="(max-width: 809px)" srcset="assets/creative-banner/landscape-compact.webp">
+                    <img src="assets/creative-banner/landscape-wide.webp" alt="" decoding="async">
+                  </picture>
+                </div>
+              </div>
+              <h2 id="creative-wordmark" class="name" aria-label="K COFFEE">
+                <span data-intro="mark"><svg viewBox="0 0 150 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H47V119L100 0H150L91 130L150 300H98L59 181L47 206V300H0Z"/></svg></span>
+                <span data-intro="mark"><svg viewBox="0 0 150 300" preserveAspectRatio="none" aria-hidden="true"><path d="M150 103H102V75C102 35 48 35 48 75V225C48 265 102 265 102 225V197H150V225C150 325 0 325 0 225V75C0 -25 150 -25 150 75Z"/></svg></span>
+                <span data-intro="mark"><svg viewBox="0 0 150 300" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" d="M0 75C0 -25 150 -25 150 75V225C150 325 0 325 0 225ZM48 75V225C48 265 102 265 102 225V75C102 35 48 35 48 75Z"/></svg></span>
+                <span data-intro="mark"><svg viewBox="0 0 135 300" preserveAspectRatio="none" aria-hidden="true"><path id="creative-letter-f" d="M0 0H135V46H48V128H124V174H48V300H0Z"/></svg></span>
+                <span data-intro="mark"><svg viewBox="0 0 135 300" preserveAspectRatio="none" aria-hidden="true"><use href="#creative-letter-f"/></svg></span>
+                <span data-intro="mark"><svg viewBox="0 0 135 300" preserveAspectRatio="none" aria-hidden="true"><path id="creative-letter-e" d="M0 0H135V46H48V126H124V172H48V254H135V300H0Z"/></svg></span>
+                <span data-intro="mark"><svg viewBox="0 0 135 300" preserveAspectRatio="none" aria-hidden="true"><use href="#creative-letter-e"/></svg></span>
+              </h2>
+              <div id="creative-story" class="story" tabindex="-1">
+                <h3 class="intro-copy display">
+                  <span><span data-creative-reveal="letters">K COFFEE</span> <small>[2026]</small> <span data-creative-reveal="letters" data-delay="110">Brand &amp;</span></span>
+                  <span data-creative-reveal="letters">E-Commerce Guideline ↓</span>
+                </h3>
+                <p class="statement display">
+                  <span data-creative-reveal="letters">Từ vùng trồng</span>
+                  <span><em data-creative-reveal="line">đến</em> <span data-creative-reveal="letters">từng gian hàng.</span></span>
+                </p>
+                <div class="creative-intro-details">
+                  <div class="foreword" data-creative-reveal="fade">
+                    <p><b>K COFFEE</b> <span>/ PHÚC SINH</span></p>
+                    <p>Sơn La, Đắk Lắk, Lâm Đồng. Ba vùng trồng là nơi bắt đầu câu chuyện cà phê của chúng tôi.</p>
+                    <p>Trên gian hàng, câu chuyện ấy bắt đầu bằng một bức ảnh.</p>
+                  </div>
+                  <div id="commerce" class="ec-triggers" role="group" aria-label="Thử khung gian hàng" data-creative-reveal="fade">
+                    <button type="button" class="ec-btn" aria-haspopup="dialog" aria-controls="commerce-tools" data-ec-open="shopee"><svg class="ec-brand-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M8.5 7.5a3.5 3.5 0 0 1 7 0" stroke="#EE4D2D" stroke-width="1.8" stroke-linecap="round"/><path d="M4.2 8.2h15.6l-1.1 12.1a1.8 1.8 0 0 1-1.8 1.7H7.1a1.8 1.8 0 0 1-1.8-1.7L4.2 8.2Z" fill="#EE4D2D"/><path d="M14.3 12.3c-.4-.7-1.2-1.1-2.2-1.1-1.3 0-2.2.7-2.2 1.7 0 1 .7 1.4 2.2 1.8 1.4.3 2.3.8 2.3 2.1 0 1.3-1.1 2.2-2.7 2.2-1.2 0-2.3-.5-2.9-1.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><span>Thử khung Shopee</span></button>
+                    <button type="button" class="ec-btn" aria-haspopup="dialog" aria-controls="commerce-tools" data-ec-open="tiktok"><svg class="ec-brand-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M15.4 3.5c.6 1.9 2 3.3 3.9 3.6v2.7c-1.4 0-2.7-.4-3.9-1.2v6.2a5.2 5.2 0 1 1-4.5-5.1v2.8a2.5 2.5 0 1 0 1.8 2.4V3.5h2.7Z" fill="#25F4EE" transform="translate(-0.7,-0.4)"/><path d="M15.4 3.5c.6 1.9 2 3.3 3.9 3.6v2.7c-1.4 0-2.7-.4-3.9-1.2v6.2a5.2 5.2 0 1 1-4.5-5.1v2.8a2.5 2.5 0 1 0 1.8 2.4V3.5h2.7Z" fill="#FE2C55" transform="translate(0.7,0.4)"/><path d="M15.4 3.5c.6 1.9 2 3.3 3.9 3.6v2.7c-1.4 0-2.7-.4-3.9-1.2v6.2a5.2 5.2 0 1 1-4.5-5.1v2.8a2.5 2.5 0 1 0 1.8 2.4V3.5h2.7Z" fill="currentColor"/></svg><span>Thử khung TikTok</span></button>
+                  </div>
+                </div>
+                <div class="meta" data-creative-reveal="line"><span>[PHÚC SINH]</span><a class="cr-roll" href="#manifesto">[CUỘN XUỐNG]</a><span>[TỪ 2001]</span></div>
+              </div>
+            </div>
+          </section>
         </div>
-        <h2 class="display" id="identity-title">
-          <span data-reveal="letters">Nhận</span>
-          <span class="seal" data-reveal="fade" aria-hidden="true">Dấu<br>ấn</span>
-          <span data-reveal="letters">diện</span>
-        </h2>
-        <div class="manifesto">
-          <p class="display" data-reveal="letters">Giữ màu thật của hạt cà phê,</p>
-          <p class="display" data-reveal="letters" data-delay="100">giữ ánh sáng của vườn cây.</p>
-          <div class="note" data-reveal="fade">
-            <p>Ưu tiên ảnh chụp tự nhiên. Để người trồng và sản phẩm kể chuyện, chỉ thêm chữ khi cần làm rõ một chi tiết.</p>
-            <a class="action roll" href="#p09">Xem nguyên tắc hình ảnh</a>
+        <aside id="origin-gallery-panel" class="origin-gallery-overlay" hidden aria-live="polite">
+          <div class="origin-gallery-head">
+            <span class="origin-gallery-title" data-gallery-title>Ba vùng trồng</span>
+            <button type="button" class="origin-gallery-close" data-gallery-close aria-label="Đóng khung ảnh">Đóng ×</button>
+          </div>
+          <div class="origin-gallery-grid vn-map-stage" data-gallery-grid="map">
+            <div class="vn-map-wrap">
+              <img class="vn-map-base" src="assets/origin/vn-map-base.png" alt="Bản đồ Việt Nam vùng trồng và nhà máy K COFFEE" width="1048" height="1128" decoding="async">
+              <svg class="vn-map-svg" viewBox="0 0 1048 1128" role="img" aria-label="Bản đồ tương tác vùng trồng và nhà máy K COFFEE tại Việt Nam">
+                <g class="vn-layer is-active" data-vn-layer="regions">
+                  <g class="vn-region-group" data-vn-region="sonla" tabindex="0" role="button" aria-label="Vùng trồng Sơn La">
+                    <path class="vn-region-path" d="M170.3,163.2 L178.8,170.3 L193.7,168.3 L208.7,174.8 L213.2,200.8 L226.2,214.5 L219.7,218.4 L210.6,218.4 L208.7,226.8 L202.2,229.5 L185.2,220.3 L162.5,202.2 L152.8,202.2 L134.6,208.0 L128.7,221.7 L114.4,216.5 L112.5,213.2 L96.9,210.6 L101.4,193.7 L122.9,197.0 L127.4,193.7 L127.4,188.5 L137.2,187.8 L141.7,184.0 L148.2,171.0 L152.1,178.8 L143.7,183.3 L143.7,191.8 L159.9,195.7 L161.2,180.7 L168.3,176.2 L169.7,163.8 Z"/>
+                    <circle class="vn-region-pulse" cx="169.8" cy="198.0" r="16"/>
+                    <circle class="vn-region-dot" cx="169.8" cy="198.0" r="7"/>
+                    <text class="vn-region-label" x="234" y="196">Sơn La</text>
+                  </g>
+                  <g class="vn-region-group" data-vn-region="daklak" tabindex="0" role="button" aria-label="Vùng trồng Đắk Lắk">
+                    <path class="vn-region-path" d="M516.8,740.4 L523.9,780.6 L533.0,797.6 L516.1,799.5 L496.6,811.2 L492.1,826.1 L479.7,826.1 L478.4,833.3 L473.9,834.6 L471.9,839.1 L468.7,836.6 L450.4,835.9 L445.2,846.3 L430.3,837.9 L429.0,823.6 L421.9,808.6 L401.1,808.6 L400.4,799.5 L397.2,798.9 L397.2,794.3 L403.0,789.8 L417.9,793.0 L426.4,782.0 L432.2,782.6 L434.9,786.5 L443.9,786.5 L449.8,782.6 L450.4,767.0 L460.9,771.6 L467.4,787.1 L479.1,788.5 L493.4,776.1 L490.8,750.8 L504.4,750.1 L516.1,741.0 Z"/>
+                    <circle class="vn-region-pulse" cx="470.0" cy="798.2" r="16"/>
+                    <circle class="vn-region-dot" cx="470.0" cy="798.2" r="7"/>
+                    <text class="vn-region-label" x="546" y="792">Đắk Lắk</text>
+                  </g>
+                  <g class="vn-region-group" data-vn-region="lamdong" tabindex="0" role="button" aria-label="Vùng trồng Lâm Đồng">
+                    <path class="vn-region-path" d="M401.7,810.6 L420.6,810.6 L422.5,819.0 L430.9,826.1 L428.4,837.9 L436.8,845.0 L430.9,847.0 L428.4,853.5 L428.4,877.5 L435.5,882.1 L444.6,882.1 L452.4,874.2 L453.7,879.5 L460.9,885.3 L471.2,884.6 L472.6,890.5 L481.0,894.4 L482.3,904.8 L494.0,907.4 L485.6,913.2 L483.6,919.1 L468.7,922.4 L465.4,928.9 L457.6,931.5 L456.3,936.0 L439.4,938.6 L432.2,952.9 L423.8,952.9 L403.7,961.4 L399.8,952.9 L403.7,946.4 L403.7,937.3 L394.6,930.8 L401.1,913.9 L401.1,904.8 L394.6,903.5 L394.6,898.3 L382.9,888.6 L389.4,880.1 L389.4,871.6 L380.9,860.0 L378.9,843.7 L380.2,839.1 L394.6,840.5 L399.1,837.2 L401.7,811.2 Z"/>
+                    <circle class="vn-region-pulse" cx="424.7" cy="891.1" r="16"/>
+                    <circle class="vn-region-dot" cx="424.7" cy="891.1" r="7"/>
+                    <text class="vn-region-label" x="506" y="906">Lâm Đồng</text>
+                  </g>
+                </g>
+                <g class="vn-layer" data-vn-layer="factories" hidden>
+                  <g class="vn-factory-group" data-vn-factory="f1" tabindex="0" role="button" aria-label="01 · Nhà máy Sơn La">
+                    <path class="vn-leader" d="M143,170 L166,170"/>
+                    <circle class="vn-factory-hit" cx="134" cy="170" r="18"/>
+                    <circle class="vn-region-pulse" cx="134" cy="170" r="15"/>
+                    <circle class="vn-region-dot" cx="134" cy="170" r="7.5"/>
+                    <text class="vn-region-label vn-factory-label" x="174" y="177">01 · Sơn La</text>
+                  </g>
+                  <g class="vn-factory-group" data-vn-factory="f2" tabindex="0" role="button" aria-label="02 · Nhà máy Đắk Lắk">
+                    <path class="vn-leader" d="M423,776 L456,776"/>
+                    <circle class="vn-factory-hit" cx="414" cy="776" r="18"/>
+                    <circle class="vn-region-pulse" cx="414" cy="776" r="15"/>
+                    <circle class="vn-region-dot" cx="414" cy="776" r="7.5"/>
+                    <text class="vn-region-label vn-factory-label" x="464" y="783">02 · Đắk Lắk</text>
+                  </g>
+                  <g class="vn-factory-group" data-vn-factory="f3" tabindex="0" role="button" aria-label="03 · Nhà máy Lâm Đồng">
+                    <path class="vn-leader" d="M474,868 L516,868"/>
+                    <circle class="vn-factory-hit" cx="465" cy="868" r="18"/>
+                    <circle class="vn-region-pulse" cx="465" cy="868" r="15"/>
+                    <circle class="vn-region-dot" cx="465" cy="868" r="7.5"/>
+                    <text class="vn-region-label vn-factory-label" x="524" y="875">03 · Lâm Đồng</text>
+                  </g>
+                  <g class="vn-factory-group" data-vn-factory="f4" tabindex="0" role="button" aria-label="04 · Nhà máy Bình Dương · Cà phê">
+                    <path class="vn-leader" d="M312,894 L284,858 L270,858"/>
+                    <circle class="vn-factory-hit" cx="320" cy="898" r="15"/>
+                    <circle class="vn-region-pulse" cx="320" cy="898" r="13"/>
+                    <circle class="vn-region-dot" cx="320" cy="898" r="7"/>
+                    <text class="vn-region-label vn-factory-label is-left" x="262" y="865" text-anchor="end">04 · Bình Dương (Cà phê)</text>
+                  </g>
+                  <g class="vn-factory-group" data-vn-factory="f5" tabindex="0" role="button" aria-label="05 · Nhà máy Bình Dương · Gia vị">
+                    <path class="vn-leader" d="M287,922 L270,922"/>
+                    <circle class="vn-factory-hit" cx="296" cy="922" r="15"/>
+                    <circle class="vn-region-pulse" cx="296" cy="922" r="13"/>
+                    <circle class="vn-region-dot" cx="296" cy="922" r="7"/>
+                    <text class="vn-region-label vn-factory-label is-left" x="262" y="929" text-anchor="end">05 · Bình Dương (Gia vị)</text>
+                  </g>
+                  <g class="vn-factory-group" data-vn-factory="f6" tabindex="0" role="button" aria-label="06 · Nhà máy Tinh chất VSIP II-A">
+                    <path class="vn-leader" d="M401,914 L496,914 L516,924"/>
+                    <circle class="vn-factory-hit" cx="392" cy="914" r="15"/>
+                    <circle class="vn-region-pulse" cx="392" cy="914" r="13"/>
+                    <circle class="vn-region-dot" cx="392" cy="914" r="7"/>
+                    <text class="vn-region-label vn-factory-label" x="524" y="931">06 · Tinh chất VSIP II-A</text>
+                  </g>
+                  <g class="vn-factory-group" data-vn-factory="f7" tabindex="0" role="button" aria-label="07 · Phúc Sinh Consumers · TP. HCM">
+                    <path class="vn-leader" d="M340,958 L294,992 L270,992"/>
+                    <circle class="vn-factory-hit" cx="348" cy="954" r="15"/>
+                    <circle class="vn-region-pulse" cx="348" cy="954" r="13"/>
+                    <circle class="vn-region-dot" cx="348" cy="954" r="7"/>
+                    <text class="vn-region-label vn-factory-label is-left" x="262" y="999" text-anchor="end">07 · Consumers TP. HCM</text>
+                  </g>
+                  <g class="vn-factory-group" data-vn-factory="f8" tabindex="0" role="button" aria-label="08 · Tập đoàn Phúc Sinh &amp; Sài Gòn">
+                    <path class="vn-leader" d="M393,964 L486,964 L516,984"/>
+                    <circle class="vn-factory-hit" cx="384" cy="964" r="15"/>
+                    <circle class="vn-region-pulse" cx="384" cy="964" r="13"/>
+                    <circle class="vn-region-dot" cx="384" cy="964" r="7"/>
+                    <text class="vn-region-label vn-factory-label" x="524" y="991">08 · Tập đoàn Phúc Sinh</text>
+                  </g>
+                </g>
+              </svg>
+              <div class="vn-hover-preview" data-vn-preview hidden aria-hidden="true">
+                <img src="" alt="" data-vn-preview-img decoding="async">
+                <span class="vn-hover-preview-name" data-vn-preview-name></span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <section class="creative-tail" id="manifesto" aria-label="Tuyên ngôn hình ảnh và quy chuẩn">
+      <div class="cr-manifesto-runway" data-concept-runway>
+        <div class="cr-manifesto-sticky">
+          <div class="cr-manifesto-bg" data-concept-bg aria-hidden="true">
+            <video class="cr-manifesto-film" data-concept-video muted loop playsinline preload="metadata" poster="assets/concept/background.jpg?v=6" aria-hidden="true">
+              <source src="assets/concept/background-loop.mp4?v=4" type="video/mp4">
+            </video>
+          </div>
+          <div class="cr-manifesto-wrap">
+            <div class="cr-manifesto">
+              <p class="cr-display" data-cr-reveal="letters">Giữ màu thật của hạt cà phê,</p>
+              <p class="cr-display" data-cr-reveal="letters" data-cr-delay="100">giữ ánh sáng của vườn cây.</p>
+              <div class="cr-note" data-cr-reveal="fade">
+                <p>Ưu tiên ảnh chụp tự nhiên. Để người trồng và sản phẩm kể chuyện, chỉ thêm chữ khi cần làm rõ một chi tiết.</p>
+                <a class="cr-action cr-roll" href="#p09">Xem nguyên tắc hình ảnh</a>
+              </div>
+            </div>
+          </div>
+          <div class="cr-divider" data-cr-reveal="line" aria-hidden="true"><img class="cr-divider-logo" src="assets/logo/k-coffee.svg" alt="K COFFEE"></div>
+          <div class="cr-concept-layer" aria-hidden="true">
+            <figure class="cr-concept-card is-c1" data-concept-card="0"><img src="assets/concept/concept-01.jpg?v=2" width="1280" height="1280" alt="K COFFEE Specialty Concept" loading="lazy" decoding="async"></figure>
+            <figure class="cr-concept-card is-c2" data-concept-card="1"><img src="assets/concept/concept-02.jpg?v=2" width="1137" height="1280" alt="K COFFEE Phin giấy Filter Concept" loading="lazy" decoding="async"></figure>
+            <figure class="cr-concept-card is-c3" data-concept-card="2"><img src="assets/concept/concept-03.jpg?v=2" width="1280" height="853" alt="K COFFEE Gift Set Concept" loading="lazy" decoding="async"></figure>
+            <figure class="cr-concept-card is-c4" data-concept-card="3"><img src="assets/concept/concept-04.jpg?v=2" width="1024" height="1280" alt="Không gian cửa hàng K COFFEE" loading="lazy" decoding="async"></figure>
+            <figure class="cr-concept-card is-c5" data-concept-card="4"><img src="assets/concept/concept-05.jpg?v=2" width="1137" height="1280" alt="K COFFEE Trà Cascara Concept" loading="lazy" decoding="async"></figure>
+            <figure class="cr-concept-card is-c6" data-concept-card="5"><img src="assets/concept/concept-06.jpg?v=2" width="1280" height="854" alt="K COFFEE XHTD Concept" loading="lazy" decoding="async"></figure>
           </div>
         </div>
-      </div>
-      <div class="divider" data-reveal="line" aria-hidden="true"><span class="seal">K</span></div>
-      <div class="catalog" id="guide">
-        <div class="preview" data-reveal="fade">
-          <div class="sample"><img src="assets/clean/harvest-clean.jpg" alt="Thu hoạch cà phê nhìn từ trên cao" loading="lazy"><img src="assets/logo/logo-white.svg" alt="K COFFEE"></div>
-          <h3 class="display">Một <em>thương hiệu</em><br>Nhiều điểm chạm.</h3>
-          <p>Giữ nhất quán logo, màu và kiểu chữ. Trên Shopee và TikTok Shop, đặt sản phẩm ở nơi giá và chú thích không che mất nhãn.</p>
-          <a class="action roll" href="#directory">Tra cứu tất cả</a>
+        <div class="cr-concept-spacer" data-concept-spacer aria-hidden="true"></div>
+        <div class="cr-guide-runway">
+        <div class="cr-catalog" id="guide">
+          <div class="cr-preview" data-cr-reveal="fade">
+            <div class="cr-sample"><img src="assets/clean/harvest-clean.jpg" alt="Thu hoạch cà phê nhìn từ trên cao" loading="lazy"></div>
+            <h3 class="cr-display">Một <em>thương hiệu</em><br>Nhiều điểm chạm.</h3>
+            <p>Giữ nhất quán logo, màu và kiểu chữ. Trên Shopee và TikTok Shop, đặt sản phẩm ở nơi giá và chú thích không che mất nhãn.</p>
+            <div class="cr-actions">
+              <a class="cr-action cr-roll" href="#directory">Tra cứu tất cả</a>
+              <a class="cr-action cr-action-asset cr-roll" href="#p14">Tải tài nguyên</a>
+            </div>
+          </div>
+          <div class="cr-rules">
+            <h2 data-cr-reveal="letters">[QUY CHUẨN THIẾT KẾ]</h2>
+            <nav class="cr-display" aria-label="Quy chuẩn">
+              <a href="#identity" class="cr-roll" data-cr-reveal="line" data-rule-id="logo">Hệ thống logo</a>
+              <a href="#identity" class="cr-roll" data-cr-reveal="line" data-rule-id="color">Bảng màu</a>
+              <a href="#identity" class="cr-roll" data-cr-reveal="line" data-rule-id="type">Kiểu chữ Barlow</a>
+              <a href="#range" class="cr-roll" data-cr-reveal="line" data-rule-range="detail">Cam kết &amp; chứng nhận</a>
+              <a href="#people" class="cr-roll" data-cr-reveal="line" data-rule-ec="shopee">Shopee</a>
+              <a href="#people" class="cr-roll" data-cr-reveal="line" data-rule-ec="tiktok">TikTok Shop</a>
+            </nav>
+            <div class="cr-meta"><a href="#p10">[QUY TẮC SHOPEE]</a><a href="#p12">[5 LỖI CẦN TRÁNH]</a></div>
+          </div>
         </div>
-        <div class="rules">
-          <h2 data-reveal="letters">[QUY CHUẨN THIẾT KẾ]</h2>
-          <nav class="display" aria-label="Quy chuẩn">
-            <a href="#p05" class="roll" data-reveal="line">Hệ thống logo</a>
-            <a href="#p06" class="roll" data-reveal="line">Bảng màu</a>
-            <a href="#p07" class="roll" data-reveal="line">Kiểu chữ Barlow</a>
-            <a href="#p08" class="roll" data-reveal="line">Cam kết &amp; chứng nhận</a>
-            <a href="#p11" class="roll" data-reveal="line">Shopee</a>
-            <a href="#p13" class="roll" data-reveal="line">TikTok Shop</a>
-          </nav>
-          <div class="meta"><a href="#p10">[QUY TẮC SHOPEE]</a><a href="#p12">[5 LỖI CẦN TRÁNH]</a></div>
+        <footer class="kf-footer" id="footer" data-glass-footer aria-label="Thông tin thương hiệu K COFFEE">
+          <div class="kf-footer-glass" data-glass-panel>
+            <div class="kf-col kf-col-brand">
+              <a class="kf-footer-logo" href="#p01" aria-label="Về đầu trang K COFFEE">
+                <img src="assets/logo/k-coffee.svg" alt="K COFFEE">
+              </a>
+              <div class="kf-socials" aria-label="Kênh mạng xã hội K COFFEE">
+                <a href="#footer" aria-label="Facebook K COFFEE" title="Facebook">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg>
+                </a>
+                <a href="#footer" aria-label="Instagram K COFFEE" title="Instagram">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+                </a>
+                <a href="#footer" aria-label="YouTube K COFFEE" title="YouTube">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+                </a>
+                <a href="#footer" aria-label="TikTok K COFFEE" title="TikTok">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46"/><path d="M14 4c.8 2.4 2.6 4 5 4.2"/></svg>
+                </a>
+              </div>
+            </div>
+            <div class="kf-col">
+              <div class="kf-col-group">
+                <span class="kf-col-head">K COFFEE</span>
+                <a href="#story">Câu chuyện thương hiệu</a>
+                <a href="#farm">Từ hạt đến tách cà phê</a>
+                <a href="#story">25 năm · 120+ Quốc gia</a>
+              </div>
+              <div class="kf-col-group kf-col-sub">
+                <a href="#commerce" data-ec-open="shopee" aria-haspopup="dialog">Gian hàng Shopee</a>
+                <a href="#commerce" data-ec-open="tiktok" aria-haspopup="dialog">TikTok Shop</a>
+                <a href="#p14">Tải bộ tài nguyên</a>
+              </div>
+            </div>
+            <div class="kf-col">
+              <div class="kf-col-group">
+                <span class="kf-col-head">NHẬN DIỆN</span>
+                <a href="#p05">Hệ thống Logo</a>
+                <a href="#p06">Bảng màu</a>
+                <a href="#p07">Kiểu chữ Barlow</a>
+                <a href="#range">Cam kết 3 Không</a>
+                <a href="#range">Chứng nhận quốc tế</a>
+              </div>
+            </div>
+            <div class="kf-col">
+              <div class="kf-col-group">
+                <span class="kf-col-head">QUY CHUẨN</span>
+                <a href="#range">Danh mục sản phẩm</a>
+                <a href="#commerce">Thương mại điện tử</a>
+                <a href="#manifesto">Nguyên tắc hình ảnh</a>
+                <a href="#directory">Mục lục tra cứu</a>
+                <a href="#p14">Live &amp; Asset Hub</a>
+              </div>
+            </div>
+            <div class="kf-col kf-col-contact">
+              <div class="kf-col-group">
+                <span class="kf-col-head">LIÊN HỆ</span>
+                <div class="kf-contact-item">
+                  <small>EMAIL</small>
+                  <strong>info@kcoffee.vn</strong>
+                </div>
+                <div class="kf-contact-item">
+                  <small>HOTLINE</small>
+                  <strong>1900 xxxx</strong>
+                </div>
+                <div class="kf-contact-item">
+                  <small>VĂN PHÒNG</small>
+                  <strong>Tập đoàn Phúc Sinh · TP. HCM</strong>
+                </div>
+              </div>
+              <p class="kf-contact-note">*Thông tin liên hệ mẫu — cập nhật chính thức khi hoàn thiện Brand Guideline 2026.</p>
+            </div>
+          </div>
+          <div class="kf-footer-bar">
+            <span>2026 © K COFFEE</span>
+            <span class="kf-bar-mid">BRAND GUIDELINE · QUY CHUẨN NHẬN DIỆN · E-COMMERCE · TÀI NGUYÊN</span>
+            <span>PHÚC SINH GROUP</span>
+          </div>
+        </footer>
         </div>
       </div>
     </section>
   </main>
-  <footer id="assets">
-    <div class="finish">
-      <div class="meta"><span>[K COFFEE]</span><span>[© 2026]</span></div>
-      <div class="finale">
-        <h2 class="display" data-reveal="letters">Bộ tài nguyên</h2>
-        <span class="seal" aria-hidden="true" data-reveal="fade">Việt<br>Nam</span>
-        <a class="record" href="#p14" data-reveal="fade">
-          <span>[TẢI TÀI NGUYÊN]</span>
-          <img src="assets/clean/harvest-clean.jpg" alt="Vườn cà phê mùa thu hoạch" loading="lazy">
-          <span>[K COFFEE / 2026]</span>
-        </a>
+  <dialog id="commerce-tools" aria-label="Thử khung gian hàng">
+    <!-- Shopee Studio -->
+    <div class="ec-stage" data-ec-panel="shopee" hidden>
+      <header class="id-head">
+        <div class="ec-head-brand">
+          <svg class="ec-brand-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M8.5 7.5a3.5 3.5 0 0 1 7 0" stroke="#EE4D2D" stroke-width="1.8" stroke-linecap="round"/><path d="M4.2 8.2h15.6l-1.1 12.1a1.8 1.8 0 0 1-1.8 1.7H7.1a1.8 1.8 0 0 1-1.8-1.7L4.2 8.2Z" fill="#EE4D2D"/><path d="M14.3 12.3c-.4-.7-1.2-1.1-2.2-1.1-1.3 0-2.2.7-2.2 1.7 0 1 .7 1.4 2.2 1.8 1.4.3 2.3.8 2.3 2.1 0 1.3-1.1 2.2-2.7 2.2-1.2 0-2.3-.5-2.9-1.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <h3 id="commerce-shopee-title">Shopee Guideline · 2024 → 2026</h3>
+        </div>
+        <div class="id-head-actions">
+          <div class="id-switch" role="group" aria-label="Chuyển sàn thương mại điện tử">
+            <button type="button" class="is-active" data-ec-open="shopee">Shopee</button>
+            <button type="button" data-ec-open="tiktok">TikTok Shop</button>
+          </div>
+          <button type="button" class="id-close" data-ec-close aria-label="Đóng">Quay lại ×</button>
+        </div>
+      </header>
+      <nav class="ec-sp-chapters" data-sp-chapters role="tablist" aria-label="4 nhóm nội dung Shopee Guideline">
+        <span class="ec-sp-ch-pill ec-sp-ch-hover" aria-hidden="true"></span>
+        <span class="ec-sp-ch-pill ec-sp-ch-active" aria-hidden="true"></span>
+        <button type="button" class="ec-sp-ch-btn is-active" role="tab" aria-selected="true" data-sp-chapter="foundation"><span>I.</span> Nền tảng &amp; Nội dung</button>
+        <button type="button" class="ec-sp-ch-btn" role="tab" aria-selected="false" data-sp-chapter="homepage"><span>II.</span> Homepage Visibilities</button>
+        <button type="button" class="ec-sp-ch-btn" role="tab" aria-selected="false" data-sp-chapter="mall"><span>III.</span> Shopee Mall</button>
+        <button type="button" class="ec-sp-ch-btn" role="tab" aria-selected="false" data-sp-chapter="channels"><span>IV.</span> MKT &amp; Gian hàng</button>
+      </nav>
+      <div class="ec-sp-workspace">
+        <div class="ec-sp-nav" data-sp-nav role="tablist" aria-label="Hạng mục chi tiết">
+          <span class="ec-sp-nav-pill ec-sp-nav-hover" aria-hidden="true"></span>
+          <span class="ec-sp-nav-pill ec-sp-nav-active" aria-hidden="true"></span>
+          <div class="ec-sp-nav-items" data-sp-nav-items></div>
+        </div>
+        <div class="ec-sp-visual-col">
+          <div class="ec-sp-subtabs" id="ec-sp-subtabs" hidden></div>
+          <div class="ec-sp-visual-card" data-sp-visual-card>
+            <img class="is-active" data-sp-preview-img src="assets/shopee/visuals/font-spec.jpg" alt="Shopee Guideline Visual" decoding="async">
+            <img data-sp-preview-img src="" alt="" decoding="async">
+            <div class="ec-sp-custom-board" data-sp-custom-board hidden></div>
+          </div>
+        </div>
+        <aside class="ec-sp-spec-col" data-sp-spec-col aria-live="polite">
+          <div class="ec-sp-spec-head">
+            <span class="ec-sp-source-tag" id="ec-sp-badge">2024 → 2026</span>
+            <h4 class="ec-sp-spec-title" id="ec-sp-title">Font chữ chuẩn Shopee</h4>
+            <p class="ec-sp-spec-lead" id="ec-sp-lead">Phân cấp rõ Tagline &amp; Body, tuyệt đối không bẻ cong chữ.</p>
+          </div>
+          <div class="ec-sp-kpi-chips" id="ec-sp-kpis"></div>
+          <dl class="ec-sp-kv-list" id="ec-sp-kvs"></dl>
+          <p class="ec-sp-rule" id="ec-sp-rule"></p>
+        </aside>
       </div>
-      <div class="meta display"><a href="#directory" class="roll">Mục lục</a><a href="#p01" aria-label="Về đầu trang">↑</a><a href="#p14" class="roll">Tải về</a></div>
     </div>
-  </footer>
+
+    <!-- TikTok Shop Studio -->
+    <div class="ec-stage" data-ec-panel="tiktok" hidden>
+      <header class="id-head">
+        <div class="ec-head-brand">
+          <svg class="ec-brand-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M15.4 3.5c.6 1.9 2 3.3 3.9 3.6v2.7c-1.4 0-2.7-.4-3.9-1.2v6.2a5.2 5.2 0 1 1-4.5-5.1v2.8a2.5 2.5 0 1 0 1.8 2.4V3.5h2.7Z" fill="#25F4EE" transform="translate(-0.7,-0.4)"/><path d="M15.4 3.5c.6 1.9 2 3.3 3.9 3.6v2.7c-1.4 0-2.7-.4-3.9-1.2v6.2a5.2 5.2 0 1 1-4.5-5.1v2.8a2.5 2.5 0 1 0 1.8 2.4V3.5h2.7Z" fill="#FE2C55" transform="translate(0.7,0.4)"/><path d="M15.4 3.5c.6 1.9 2 3.3 3.9 3.6v2.7c-1.4 0-2.7-.4-3.9-1.2v6.2a5.2 5.2 0 1 1-4.5-5.1v2.8a2.5 2.5 0 1 0 1.8 2.4V3.5h2.7Z" fill="currentColor"/></svg>
+          <h3 id="commerce-tiktok-title">TikTok Shop · Safe Zone 9:16</h3>
+        </div>
+        <div class="id-head-actions">
+          <div class="id-switch" role="group" aria-label="Chuyển sàn thương mại điện tử">
+            <button type="button" data-ec-open="shopee">Shopee</button>
+            <button type="button" class="is-active" data-ec-open="tiktok">TikTok Shop</button>
+          </div>
+          <button type="button" class="id-close" data-ec-close aria-label="Đóng">Quay lại ×</button>
+        </div>
+      </header>
+      <div class="ec-grid-tiktok">
+        <div class="ec-tt-left">
+          <span class="ec-col-label">Thông số &amp; vùng an toàn</span>
+          <div class="ec-tt-meter">
+            <div class="ec-tt-meter-head"><span>GREEN ZONE AN TOÀN</span><strong id="ec-tt-pct">~65% CHIỀU CAO</strong></div>
+            <p id="ec-tt-note">Vùng xanh rộng nhất (~65%). Giữ caption bán hàng ngắn, đưa bằng chứng vào thẳng video.</p>
+          </div>
+          <div class="ec-tt-specs">
+            <div><strong>9:16 · 1080×1920</strong><span>Tối ưu 2K/4K · Overlay 540×960</span></div>
+            <div><strong>24fps / 60fps</strong><span>24fps người · 60fps cận product</span></div>
+          </div>
+        </div>
+        <div class="ec-tt-preview">
+          <img id="ec-tt-pptx" class="ec-tt-pptx" src="assets/pptx/image71.png" alt="Overlay TikTok PPTX gốc" hidden>
+          <div id="ec-tt-phone" class="ec-phone-916">
+            <img src="assets/clean/cherries-clean.jpg" alt="TikTok 9:16 Safe Zone Simulator">
+            <div class="ec-phone-scrim"></div>
+            <div class="ec-phone-top">UI TRÊN · FOLLOWING / FOR YOU</div>
+            <div id="ec-tt-green" class="ec-phone-green">
+              <div class="ec-phone-green-tag"><strong id="ec-tt-gtag">GREEN ZONE (~65%)</strong><span>Product · USP · Headline · Logo</span></div>
+            </div>
+            <div id="ec-tt-right" class="ec-phone-right">
+              <span class="ec-phone-av">K</span><span>♥</span><span>💬</span><span>↗</span>
+            </div>
+            <div id="ec-tt-bot" class="ec-phone-bot">
+              <span id="ec-tt-anc" class="ec-phone-anc" hidden>🛒 Product Anchor</span>
+              <p id="ec-tt-cap">K COFFEE nguyên chất 3 Không — chuẩn xuất khẩu 120 nước.</p>
+              <span id="ec-tt-blk" class="ec-phone-blk">VÙNG CHE 24% — KHÔNG HARD-CODE GIÁ/CTA</span>
+            </div>
+          </div>
+        </div>
+        <div class="ec-tt-right-ctrl">
+          <span class="ec-col-label">Layout động theo caption</span>
+          <p class="ec-tt-lead">Chọn số dòng caption để thấy <strong>Green Zone</strong> co giãn thực tế:</p>
+          <div class="ec-tt-btns" id="ec-tt-btns">
+            <button type="button" class="ec-chip is-active" data-ec-tt="0">1 dòng caption</button>
+            <button type="button" class="ec-chip" data-ec-tt="1">2 dòng caption</button>
+            <button type="button" class="ec-chip" data-ec-tt="2">3 dòng caption</button>
+            <button type="button" class="ec-chip" data-ec-tt="3">4 dòng + Product Anchor</button>
+          </div>
+          <button type="button" class="ec-chip ec-tt-ref-btn" id="ec-tt-ref-btn">Xem Overlay PPTX gốc</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
   <dialog id="reader" aria-labelledby="reader-title">
     <div class="reader-head">
       <a href="#directory">Mục lục</a>
@@ -190,12 +966,12 @@
         <div class="lineup-hero reveal reveal-up"><img src="assets/clean/lineup-clean.jpg" alt="Trọn bộ sản phẩm K COFFEE" loading="lazy"></div>
         <div class="prod-matrix">
           <div class="prod-6">
-            <div class="prod-item"><img src="assets/pptx/image44.png" alt="" loading="lazy"><div><strong>01 · Rang xay / Hạt rang</strong><small>Specialty, Horeca</small></div></div>
-            <div class="prod-item"><img src="assets/pptx/image13.png" alt="" loading="lazy"><div><strong>02 · Phin giấy Filter</strong><small>K COFFEE Filter</small></div></div>
-            <div class="prod-item"><img src="assets/pptx/image2.png" alt="" loading="lazy"><div><strong>03 · Cà phê hoà tan</strong><small>Hòa tan, Sữa hòa tan</small></div></div>
-            <div class="prod-item"><img src="assets/pptx/image15.png" alt="" loading="lazy"><div><strong>04 · Trà Cascara</strong><small>Blue Son La cao cấp</small></div></div>
-            <div class="prod-item"><img src="assets/pptx/image8.png" alt="" loading="lazy"><div><strong>05 · Hộp quà tặng</strong><small>K COFFEE Gift Set</small></div></div>
-            <div class="prod-item"><img src="assets/pptx/image11.png" alt="Tiêu K PEPPER" loading="lazy"><div><strong>06 · Tiêu K PEPPER</strong><small>Tiêu Trắng &amp; Tiêu Đen</small></div></div>
+            <div class="prod-item"><img src="assets/packs/blue-son-la.webp" alt="" loading="lazy"><div><strong>01 · Rang xay / Hạt rang</strong><small>Specialty, Horeca</small></div></div>
+            <div class="prod-item"><img src="assets/packs/phin-giay.webp" alt="" loading="lazy"><div><strong>02 · Phin giấy Filter</strong><small>K COFFEE Filter</small></div></div>
+            <div class="prod-item"><img src="assets/packs/delight.webp" alt="" loading="lazy"><div><strong>03 · Cà phê hoà tan</strong><small>Hòa tan, Sữa hòa tan</small></div></div>
+            <div class="prod-item"><img src="assets/packs/cascara.webp" alt="" loading="lazy"><div><strong>04 · Trà Cascara</strong><small>Blue Son La cao cấp</small></div></div>
+            <div class="prod-item"><img src="assets/packs/gift-set.webp" alt="" loading="lazy"><div><strong>05 · Hộp quà tặng</strong><small>K COFFEE Gift Set</small></div></div>
+            <div class="prod-item"><img src="assets/packs/tieu-den.webp" alt="Tiêu K PEPPER" loading="lazy"><div><strong>06 · Tiêu K PEPPER</strong><small>Tiêu Trắng &amp; Tiêu Đen</small></div></div>
           </div>
           <div class="acc-panel">
             <p class="eyebrow"><i></i> PHỤ KIỆN (05 NHÓM)</p>
@@ -586,6 +1362,119 @@
       </div>
     </section>
   </dialog>
-  <div id="dot" aria-hidden="true"></div>
+  <script>
+(() => {
+  'use strict';
+
+  const opening = document.querySelector('#people');
+  const all = selector => Array.from(opening.querySelectorAll(selector));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), print');
+  const reveals = all('[data-creative-reveal]');
+  const seen = new WeakSet();
+  const running = new Set();
+  const segmenter = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter('vi', { granularity: 'grapheme' }) : null;
+
+  function play(element, keyframes, duration, delay = 0, easing = 'cubic-bezier(.55,.45,.16,1)') {
+    const animation = element.animate(keyframes, { duration, delay, easing, fill: 'backwards' });
+    running.add(animation);
+    animation.onfinish = animation.oncancel = () => running.delete(animation);
+    return animation;
+  }
+
+  const rise = offset => [
+    { opacity: 0, translate: '0 ' + offset + 'px' },
+    { opacity: 1, translate: '0 0' }
+  ];
+
+  function intro() {
+    const background = opening.querySelector('[data-intro="photo"]');
+    if (background) {
+      play(background, { opacity: [0, 1] }, 500, 100, 'cubic-bezier(.44,0,.56,1)');
+    }
+    all('[data-intro="mark"]').forEach((mark, i) => {
+      play(mark, rise(50), 900, 240 + i * 85);
+    });
+  }
+
+  // Keep Vietnamese accents together. Restore the original text nodes after the reveal.
+  function revealLetters(element, delay) {
+    const original = [...element.childNodes];
+    const fragment = document.createDocumentFragment();
+    const letters = [];
+    for (const word of element.textContent.split(/(\s+)/u)) {
+      if (!word.trim()) {
+        fragment.append(word);
+        continue;
+      }
+      const wrapper = document.createElement('span');
+      wrapper.style.whiteSpace = 'nowrap';
+      const glyphs = segmenter ? Array.from(segmenter.segment(word), part => part.segment) : [...word.normalize()];
+      for (const glyph of glyphs) {
+        const letter = document.createElement('span');
+        letter.style.display = 'inline-block';
+        letter.textContent = glyph;
+        wrapper.append(letter);
+        letters.push(letter);
+      }
+      fragment.append(wrapper);
+    }
+    if (!letters.length) return;
+    element.replaceChildren(fragment);
+    const stagger = Math.min(46, 600 / letters.length);
+    const frames = rise(10);
+    const animations = letters.map((letter, i) => play(letter, frames, 640, delay + i * stagger));
+    const restore = () => element.replaceChildren(...original);
+    animations.at(-1).finished.then(restore, restore);
+  }
+
+  function reveal(element) {
+    const delay = Number(element.dataset.delay) || 0;
+    const kind = element.dataset.creativeReveal;
+    if (kind === 'letters' && !element.childElementCount) {
+      revealLetters(element, delay);
+    } else if (kind === 'photo') {
+      play(element, { opacity: [0, 1], clipPath: ['inset(9% 0 9%)', 'inset(0% 0 0%)'] }, 950, delay);
+    } else if (kind === 'fade') {
+      play(element, { opacity: [0, 1] }, 740, delay);
+    } else {
+      play(element, rise(18), 720, delay);
+    }
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || seen.has(target) || reduced.matches) continue;
+      seen.add(target);
+      observer.unobserve(target);
+      if (!target.matches(':focus-within')) reveal(target);
+    }
+  });
+
+  function stop() {
+    observer.disconnect();
+    running.forEach(animation => animation.cancel());
+  }
+
+  function start() {
+    if (reduced.matches) return stop();
+    for (const element of reveals) {
+      if (!seen.has(element)) observer.observe(element);
+    }
+  }
+
+  const introObserver = new IntersectionObserver(entries => {
+    if (reduced.matches || !entries.some(entry => entry.isIntersecting)) return;
+    introObserver.disconnect();
+    intro();
+  }, { threshold: 0.18 });
+  introObserver.observe(opening.querySelector('.name'));
+  start();
+  addEventListener('pagehide', stop);
+  addEventListener('pageshow', event => { if (event.persisted) start(); });
+  reduced.addEventListener('change', start);
+
+})();
+  </script>
 </body>
 </html>

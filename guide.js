@@ -35,7 +35,6 @@ function route() {
     return;
   }
   if (!reader.open) returnFocus = document.activeElement;
-  document.body.classList.remove('pointer');
   for (const panel of [directory,...chapters]) panel.hidden = panel !== current;
   reader.querySelector('h2').textContent = current.dataset.title || 'K COFFEE / 2026';
   if (!reader.open) reader.showModal();
@@ -60,35 +59,6 @@ reader.addEventListener('click',e => {
 document.querySelector('#dismiss').addEventListener('click',dismiss);
 addEventListener('hashchange',route);
 route();
-
-for (const link of document.querySelectorAll('.roll')) {
-  const label = document.createElement('span');
-  label.textContent = label.dataset.label = link.textContent;
-  label.setAttribute('aria-hidden','true');
-  const clip = document.createElement('span');
-  clip.className = 'roller';
-  clip.append(label);
-  link.setAttribute('aria-label',link.textContent);
-  link.replaceChildren(clip);
-}
-// The programme is still usable with native links, keyboard and browser history.
-const navLinks = [...document.querySelectorAll('.mast nav a')];
-const chaptersInView = new IntersectionObserver(entries => {
-  const entry = entries.find(e => e.isIntersecting);
-  if (!entry) return;
-  for(const a of navLinks) {
-    if(a.hash === '#'+entry.target.id) a.setAttribute('aria-current','location');
-    else a.removeAttribute('aria-current');
-  }
-},{rootMargin:'-32% 0px -65% 0px'});
-for (const section of document.querySelectorAll('main > section,footer')) chaptersInView.observe(section);
-
-const dot = document.querySelector('#dot');
-addEventListener('pointermove',e => {
-  document.body.classList.toggle('pointer', e.pointerType==='mouse' && !reader.open);
-  dot.style.translate=e.clientX+'px '+e.clientY+'px';
-},{passive:true});
-document.documentElement.addEventListener('pointerleave',()=>document.body.classList.remove('pointer'));
 
 const VOLS = [
   { p: 85, t: 15, tag: 'NẤC 01 · BRAND BOOK / PROFILE', h: 'NGUYÊN CHẤT TỪ SƠN LA.', sub: '3 vùng trồng bền vững · 8 nhà máy hiện đại · 120+ quốc gia.', rule: 'Tĩnh (Brand Book / Profile): 85% ảnh thực tế · 15% chữ Barlow nhỏ · tối đa khoảng thở.', scrim: 'linear-gradient(180deg, rgba(10,19,36,0.18) 0%, rgba(10,19,36,0.72) 100%)' },
@@ -153,12 +123,12 @@ document.querySelectorAll('#tno-btns [data-tno]').forEach(btn => {
   btn.addEventListener('click', () => { document.querySelectorAll('#tno-btns [data-tno]').forEach(b => b.classList.toggle('is-active', b === btn)); document.getElementById('tno-img').src = TNO_MAP[btn.dataset.tno]; });
 });
 const CERT_MAP = {
-  roast: { img: 'assets/pptx/image45.png', list: ['ESG', 'Rainforest Alliance', 'BRCGS', '4C', 'FDA', 'HACCP', 'ISO 14064', 'ISO 50001', 'Sedex'] },
-  filter: { img: 'assets/pptx/image46.png', list: ['ESG', 'Rainforest Alliance', 'BRCGS', '4C', 'FDA', 'HACCP', 'ISO 14064', 'Sedex'] },
-  instant: { img: 'assets/pptx/image49.png', list: ['Halal (HCA)', 'BRCGS', 'FDA', 'HACCP', 'ISO 14064', 'ISO 50001'] },
-  cascara: { img: 'assets/pptx/image51.png', list: ['ESG', 'Rainforest Alliance', 'BRCGS', 'FDA', 'HACCP'] },
-  giftset: { img: 'assets/pptx/image61.png', list: ['ESG', 'Rainforest Alliance', 'BRCGS', '4C', 'FDA', 'HACCP', 'Sedex'] },
-  pepper: { img: 'assets/pptx/image63.png', list: ['ESG', 'Halal (HCA)', 'BRCGS', 'FDA', 'HACCP', 'ISO 14064', 'Sedex'] },
+  roast: { img: 'assets/pptx/image61.png', list: ['Rainforest Alliance', 'Halal (HCA)', 'BRCGS', 'FDA', 'ISO 14064', 'ISO 50001'] },
+  filter: { img: 'assets/pptx/image61.png', list: ['Rainforest Alliance', 'Halal (HCA)', 'BRCGS', 'FDA', 'ISO 14064', 'ISO 50001'] },
+  instant: { img: 'assets/pptx/image63.png', list: ['BRCGS', 'Halal (HCA)', 'Sedex', 'FDA', 'ISO 14064', 'ISO 50001'] },
+  cascara: { img: 'assets/pptx/image51.png', list: ['Rainforest Alliance', 'BRCGS', 'ISO 14064', 'ISO 50001', 'FDA'] },
+  giftset: { img: 'assets/pptx/image49.png', list: ['Rainforest Alliance', 'Halal (HCA)', 'BRCGS', 'FDA', 'ISO 14064', 'ISO 50001'] },
+  pepper: { img: 'assets/pptx/image46.png', list: ['BRCGS', 'Halal (HCA)', 'KLBD Kosher', 'ISO 14064', 'ISO 50001'] },
 };
 const renderCert = k => { const c = CERT_MAP[k]; document.getElementById('cert-img').src = c.img; document.getElementById('cert-pills').innerHTML = c.list.map(x => `<span class="cert-pill">✓ ${x}</span>`).join(''); };
 renderCert('roast');

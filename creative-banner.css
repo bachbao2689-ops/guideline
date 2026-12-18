@@ -1,0 +1,35 @@
+@font-face{font-family:BannerPinyon;src:url(assets/creative-banner/PinyonScript-Regular.ttf)}
+#creative-banner{position:relative;isolation:isolate;color:#efede7;background:#08140f;overflow:hidden;--script:BannerPinyon,Georgia,serif}
+#creative-banner {color:var(--paper);background:var(--charcoal);position:relative;isolation:isolate}
+#creative-banner {background:#08140f}
+#creative-banner .field {position:absolute;inset:0;overflow:clip;z-index:-1}
+#creative-banner .landscape {position:absolute;inset:-3%;transform:translateY(calc(var(--progress,0) * 10%));height:106%}
+#creative-banner .landscape img {height:100%;width:100%;object-fit:cover;object-position:51% 50%;filter:blur(10px) saturate(.55) brightness(.83)}
+#creative-banner .landscape::before {
+  content:'';position:absolute;inset:54svh 0 0;z-index:1;
+  background:url(assets/creative-banner/cherries-clean.jpg) center 15% / cover;
+  filter:blur(17px) sepia(.72) brightness(.89);
+  mask-image:radial-gradient(ellipse 47% 33% at 58% 29%,#000 8%,transparent 85%);
+}
+#creative-banner .landscape::after {z-index:2}
+#creative-banner .landscape::after {content:'';position:absolute;inset:0;background:linear-gradient(100deg,#03110ddb,#0e211870 37%,#132e2338 72%,#04150ebb),linear-gradient(180deg,#08151266 10%,#040b0999 74%,#25110841)}
+#creative-banner .name {height:100svh;padding:0 1.45vw 1.3vw;display:grid;grid-template-columns:1.2fr 1.07fr 1.07fr .84fr repeat(4,.88fr);align-items:end;gap:1.25vw}
+#creative-banner .name > span:first-child {margin-right:1.6vw}
+#creative-banner .name > span:not(.seal) {height:min(25.5vw,63svh)}
+#creative-banner .name svg {display:block;width:100%;height:100%;fill:currentColor}
+#creative-banner .seal {position:relative;display:grid;align-content:center;justify-items:center;text-align:center;line-height:1.35}
+#creative-banner .seal::before,#creative-banner .seal::after {content:'';width:.8em;height:.3em;border:solid currentColor}
+#creative-banner .seal::before {border-width:.055em .055em 0 0;margin-bottom:.55em}
+#creative-banner .seal::after {border-width:0 0 .055em .055em;margin-top:.55em}
+#creative-banner .name .seal {height:min(25.5vw,63svh);font-size:min(3.85vw,9.7svh)}
+
+@media(max-width:700px){#creative-banner .name{gap:1vw;padding:0 2vw 3vw}#creative-banner .name > span:not(.seal),#creative-banner .name .seal{height:29vw}}
+
+#creative-banner{--paper:#efede7;--charcoal:#101110;--gold:#ddc78d;--script:BannerPinyon,Georgia,serif;overflow:hidden}
+@media(prefers-reduced-motion:reduce){#creative-banner *{animation:none!important}}
+@keyframes banner-rise{from{opacity:0;filter:blur(10px);transform:translateY(50px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+#creative-banner.is-entered [data-banner-intro]{animation:banner-rise 900ms cubic-bezier(.55,.45,.16,1) both;animation-delay:calc(var(--i,0)*85ms)}
+
+
+#people.creative-portrait-scene{display:block;padding:0;overflow:hidden;background:#08140f}
+#people #creative-banner{width:100%;height:100svh}

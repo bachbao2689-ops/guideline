@@ -257,3 +257,23 @@ html:has(dialog[open]) {overflow:hidden}
 .shopee-v > div:nth-of-type(2) > div:nth-child(2) {max-width:63%}
 .shopee-v > div:nth-of-type(2) > div:last-child {visibility:hidden}
 .shopee-v:has(#sp-sz-layer[hidden]) > div:nth-of-type(2) > div:last-child {visibility:visible}
+
+@media screen {
+ #directory {display:grid;max-width:none;grid-template-columns:42% 1fr;align-content:start;column-gap:4%;padding:3vw 4vw}
+ #directory input {grid-area:1/2;font-weight:400;font-size:clamp(23px,2.4vw,46px);letter-spacing:-.04em}
+ #directory nav:first-of-type,#directory p {grid-area:2/2}
+ #directory a {font-size:clamp(16px,1.36vw,28px);font-weight:500}
+ #directory .chapter-index {grid-area:1/1/3;display:grid;align-content:start;justify-items:start}
+ #directory .chapter-index a {border:none;font-size:4vw;font-weight:400;padding:.16em 0;line-height:1;letter-spacing:-.055em}
+ #directory .chapter-index a:hover {font-style:italic;color:inherit}
+}
+@media screen and (max-width:800px) {
+ #directory {display:flex;flex-direction:column;padding:22px var(--edge)}
+ #directory .chapter-index {order:-1;grid-template-columns:1fr 1fr;margin:0 0 26px}
+ #directory .chapter-index a {font-size:clamp(21px,6vw,36px);padding:.32em 0}
+ #directory a {padding:.8em 0}
+}
+
+@media screen and (max-width:950px),(hover:none) {
+ #reader :is(button,.pill-btn,.reader-head a,.directory a) {min-height:44px;min-width:44px}
+}
